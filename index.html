@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HALO 论文导读 · 单页合集（arXiv:2611.06908）</title>
+<style>
+
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1a2230; --muted:#5b6675;
+    --line:#e4e8ee; --accent:#1d5fd6; --accent-soft:#eaf1fd;
+    --green:#1a7f4f; --green-soft:#e7f5ee;
+    --amber:#a05a00; --amber-soft:#fdf3e2;
+    --red:#b3261e; --red-soft:#fdecea;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.75;font-size:15px;}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+
+  /* header */
+  header{background:linear-gradient(135deg,#0f2a4a 0%,#123c6b 55%,#14508a 100%);color:#fff;padding:44px 0 38px;border-bottom:4px solid #1d5fd6}
+  .hero{max-width:1060px;margin:0 auto;padding:0 20px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px;margin-bottom:16px}
+  .hero h1{margin:0 0 10px;font-size:30px;line-height:1.3;font-weight:700}
+  .hero .sub{font-size:15px;color:#cfe0f5;margin:0 0 18px}
+  .hero .authors{font-size:13.5px;color:#e8f0fa;margin-bottom:6px}
+  .hero .affil{font-size:13px;color:#b9cde6;margin-bottom:16px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-size:12.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    border-radius:7px;padding:5px 10px;color:#eef4fb}
+  .pill b{color:#fff}
+
+  /* layout */
+  .grid{display:grid;grid-template-columns:260px 1fr;gap:28px;margin-top:28px}
+  nav.toc{position:sticky;top:18px;align-self:start;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:16px 14px;font-size:13.5px}
+  nav.toc h4{margin:0 0 10px;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  nav.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink);border-left:3px solid transparent}
+  nav.toc a:hover{background:var(--accent-soft);text-decoration:none}
+  nav.toc a.on{border-left-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+  main{min-width:0}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:18px}
+  section>h2{margin:0 0 4px;font-size:20px;font-weight:700}
+  section>h2 .n{display:inline-block;min-width:28px;height:28px;line-height:28px;text-align:center;
+    background:var(--accent);color:#fff;border-radius:8px;font-size:14px;margin-right:10px;vertical-align:2px}
+  .sec-desc{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  h3{font-size:16px;margin:22px 0 8px;font-weight:700}
+  h4{font-size:14.5px;margin:16px 0 6px;font-weight:700}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0;padding-left:22px}
+  li{margin:5px 0}
+  strong{font-weight:700}
+  code,pre{font-family:var(--mono)}
+  code{background:#f0f3f7;border:1px solid #e2e7ee;border-radius:5px;padding:1px 5px;font-size:12.5px;color:#15355f}
+  pre{background:#0f1b2d;color:#d8e4f2;border-radius:10px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.6;margin:12px 0}
+  pre code{background:none;border:none;color:inherit;padding:0;font-size:inherit}
+
+  /* callouts */
+  .tldr{background:var(--accent-soft);border:1px solid #c7daf7;border-radius:12px;padding:16px 18px;margin:4px 0 0}
+  .tldr p{margin:0;font-size:15px}
+  .callout{border-radius:12px;padding:14px 16px;margin:14px 0}
+  .callout.g{background:var(--green-soft);border:1px solid #cde8d9}
+  .callout.a{background:var(--amber-soft);border:1px solid #f0dcb8}
+  .callout.r{background:var(--red-soft);border:1px solid #f4c9c6}
+  .callout .t{font-weight:700;margin-bottom:4px}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto;margin:12px 0}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#f2f5f9;font-weight:700}
+  td.num,th.num{text-align:center}
+  tr.hl td{background:#f4f8ff;font-weight:600}
+  .up{color:var(--green);font-weight:700}
+  .down{color:var(--red);font-weight:700}
+  .best{color:var(--green);font-weight:700}
+
+  /* architecture diagram */
+  .stack{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+  .layer{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .layer .tag{flex:0 0 88px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;padding:10px 8px;text-align:center}
+  .layer .tag .hz{font-size:11px;opacity:.85}
+  .layer .body{flex:1;padding:12px 16px}
+  .layer .body .name{font-weight:700;font-size:14.5px}
+  .layer .body .d{font-size:12.8px;color:var(--muted)}
+  .arrow{text-align:center;color:var(--muted);font-size:13px;margin:-2px 0}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  .flow .step{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .flow .step .k{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .flow .step .v{font-size:12.8px;margin-top:4px}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .chip{font-size:12px;background:#f0f3f7;border:1px solid #e2e7ee;border-radius:999px;padding:3px 10px;color:#33415a}
+  .chip.mine{background:var(--accent-soft);border-color:#c7daf7;color:#15418f;font-weight:600}
+  .chip.third{background:#fbfbfc;color:var(--muted)}
+
+  .foot{margin-top:10px;font-size:12px;color:var(--muted)}
+  .src-list{font-size:12.5px;color:var(--muted)}
+  .src-list a{word-break:break-all}
+  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+  .badge.paper{background:var(--accent-soft);color:#15418f}
+  .badge.third{background:#eef0f3;color:#5b6675}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}nav.toc{position:static}}
+
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1a2230; --muted:#5b6675;
+    --line:#e4e8ee; --accent:#1d5fd6; --accent-soft:#eaf1fd;
+    --green:#1a7f4f; --green-soft:#e7f5ee;
+    --amber:#a05a00; --amber-soft:#fdf3e2;
+    --red:#b3261e; --red-soft:#fdecea;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.78;font-size:15px;}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px 90px}
+
+  header{background:linear-gradient(135deg,#0f2a4a,#123c6b 55%,#14508a);color:#fff;padding:40px 0 34px;border-bottom:4px solid #1d5fd6}
+  .hero{max-width:1040px;margin:0 auto;padding:0 20px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+  .hero h1{margin:0 0 8px;font-size:26px;line-height:1.35;font-weight:700}
+  .hero .sub{font-size:14px;color:#cfe0f5;margin:0}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-size:12.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:7px;padding:4px 10px;color:#eef4fb}
+  .pill b{color:#fff}
+
+  .grid{display:grid;grid-template-columns:250px 1fr;gap:26px;margin-top:26px}
+  nav.toc{position:sticky;top:16px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px}
+  nav.toc h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  nav.toc a{display:block;padding:5px 10px;border-radius:8px;color:var(--ink);border-left:3px solid transparent}
+  nav.toc a:hover{background:var(--accent-soft);text-decoration:none}
+  nav.toc a.on{border-left-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+  main{min-width:0}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:16px}
+  section>h2{margin:0 0 4px;font-size:19px;font-weight:700}
+  section>h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;
+    background:var(--accent);color:#fff;border-radius:7px;font-size:13px;margin-right:9px;vertical-align:2px}
+  .sec-desc{color:var(--muted);font-size:13px;margin:0 0 14px}
+  h3{font-size:16px;margin:20px 0 8px;font-weight:700}
+  h4{font-size:14.5px;margin:14px 0 6px;font-weight:700}
+  p{margin:7px 0}
+  ul,ol{margin:7px 0;padding-left:22px}
+  li{margin:4px 0}
+  strong{font-weight:700}
+
+  code{font-family:var(--mono);background:#f0f3f7;border:1px solid #e2e7ee;border-radius:5px;padding:1px 5px;font-size:12.5px;color:#15355f}
+  pre{background:#0f1b2d;color:#d8e4f2;border-radius:10px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.65;margin:12px 0}
+  pre code{background:none;border:none;color:inherit;padding:0;font-size:inherit}
+
+  .eq{background:#f7f9fc;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;
+    padding:12px 16px;margin:12px 0;font-family:var(--mono);font-size:13.5px;line-height:1.8;overflow-x:auto}
+  .eq .tag{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;font-family:inherit}
+  .eq var{font-style:italic;font-family:Georgia,"Times New Roman",serif}
+
+  .callout{border-radius:12px;padding:13px 16px;margin:12px 0}
+  .callout.g{background:var(--green-soft);border:1px solid #cde8d9}
+  .callout.a{background:var(--amber-soft);border:1px solid #f0dcb8}
+  .callout.r{background:var(--red-soft);border:1px solid #f4c9c6}
+  .callout.b{background:var(--accent-soft);border:1px solid #c7daf7}
+  .callout .t{font-weight:700;margin-bottom:4px}
+
+  .phase{border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+  .phase .ph{background:var(--accent);color:#fff;padding:8px 14px;font-weight:700;font-size:14px}
+  .phase .pc{padding:12px 16px}
+  .phase .ph span{font-weight:400;font-size:12px;opacity:.85;margin-left:8px}
+
+  .tbl-wrap{overflow-x:auto;margin:10px 0}
+  table{border-collapse:collapse;width:100%;font-size:12.8px;min-width:520px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:#f2f5f9;font-weight:700}
+  td.c,th.c{text-align:center}
+  tr.hl td{background:#f4f8ff;font-weight:600}
+  .num{font-family:var(--mono);font-size:12px}
+  .up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}
+
+  .ok{color:var(--green);font-weight:700}
+  .note{color:var(--amber);font-weight:700}
+  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+  .badge.v{background:var(--green-soft);color:#1a7f4f}
+  .badge.w{background:var(--amber-soft);color:#a05a00}
+
+  .foot{margin-top:8px;font-size:12px;color:var(--muted)}
+  .src-list{font-size:12.5px;color:var(--muted)}
+  .src-list a{word-break:break-all}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}nav.toc{position:static}}
+
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1a2230; --muted:#5b6675;
+    --line:#e4e8ee; --accent:#1d5fd6; --accent-soft:#eaf1fd;
+    --green:#1a7f4f; --green-soft:#e7f5ee;
+    --amber:#a05a00; --amber-soft:#fdf3e2;
+    --red:#b3261e; --red-soft:#fdecea;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.78;font-size:15px;}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px 90px}
+
+  header{background:linear-gradient(135deg,#0f2a4a,#123c6b 55%,#14508a);color:#fff;padding:40px 0 34px;border-bottom:4px solid #1d5fd6}
+  .hero{max-width:1040px;margin:0 auto;padding:0 20px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+  .hero h1{margin:0 0 8px;font-size:26px;line-height:1.35;font-weight:700}
+  .hero .sub{font-size:14px;color:#cfe0f5;margin:0}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-size:12.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:7px;padding:4px 10px;color:#eef4fb}
+  .pill b{color:#fff}
+
+  .grid{display:grid;grid-template-columns:250px 1fr;gap:26px;margin-top:26px}
+  nav.toc{position:sticky;top:16px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px}
+  nav.toc h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  nav.toc a{display:block;padding:5px 10px;border-radius:8px;color:var(--ink);border-left:3px solid transparent}
+  nav.toc a:hover{background:var(--accent-soft);text-decoration:none}
+  nav.toc a.on{border-left-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+  main{min-width:0}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:16px}
+  section>h2{margin:0 0 4px;font-size:19px;font-weight:700}
+  section>h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;
+    background:var(--accent);color:#fff;border-radius:7px;font-size:13px;margin-right:9px;vertical-align:2px}
+  .sec-desc{color:var(--muted);font-size:13px;margin:0 0 14px}
+  h3{font-size:16px;margin:20px 0 8px;font-weight:700}
+  h4{font-size:14.5px;margin:14px 0 6px;font-weight:700}
+  p{margin:7px 0}
+  ul,ol{margin:7px 0;padding-left:22px}
+  li{margin:4px 0}
+  strong{font-weight:700}
+
+  code{font-family:var(--mono);background:#f0f3f7;border:1px solid #e2e7ee;border-radius:5px;padding:1px 5px;font-size:12.5px;color:#15355f}
+  pre{background:#0f1b2d;color:#d8e4f2;border-radius:10px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.65;margin:12px 0}
+  pre code{background:none;border:none;color:inherit;padding:0;font-size:inherit}
+
+  .eq{background:#f7f9fc;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;
+    padding:12px 16px;margin:12px 0;font-family:var(--mono);font-size:13.5px;line-height:1.8;overflow-x:auto}
+  .eq .tag{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;font-family:inherit}
+  .eq var{font-style:italic;font-family:Georgia,"Times New Roman",serif}
+
+  .callout{border-radius:12px;padding:13px 16px;margin:12px 0}
+  .callout.g{background:var(--green-soft);border:1px solid #cde8d9}
+  .callout.a{background:var(--amber-soft);border:1px solid #f0dcb8}
+  .callout.r{background:var(--red-soft);border:1px solid #f4c9c6}
+  .callout.b{background:var(--accent-soft);border:1px solid #c7daf7}
+  .callout .t{font-weight:700;margin-bottom:4px}
+
+  .tbl-wrap{overflow-x:auto;margin:10px 0}
+  table{border-collapse:collapse;width:100%;font-size:12.8px;min-width:520px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:#f2f5f9;font-weight:700}
+  td.c,th.c{text-align:center}
+  tr.hl td{background:#f4f8ff;font-weight:600}
+  .num{font-family:var(--mono);font-size:12px}
+  .up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}
+  .ok{color:var(--green);font-weight:700}.note{color:var(--amber);font-weight:700}
+
+  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+  .badge.v{background:var(--green-soft);color:#1a7f4f}
+  .src-list{font-size:12.5px;color:var(--muted)}
+  .src-list a{word-break:break-all}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}nav.toc{position:static}}
+
+
+/* ==== 单页结构补充 ==== */
+section{scroll-margin-top:18px;}
+.part-banner{position:relative;margin:34px 0 12px;padding:22px 26px;border-radius:14px;
+  background:linear-gradient(135deg,#0f2a4a,#175593);color:#fff;box-shadow:0 6px 18px rgba(15,42,74,.18);}
+.part-banner .part-no{display:inline-block;font-size:11.5px;letter-spacing:.14em;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;padding:3px 10px;margin-bottom:8px;}
+.part-banner .part-title{display:block;font-size:22px;font-weight:700;line-height:1.3;}
+.part-banner .part-sub{display:block;margin-top:6px;font-size:13px;color:#cfe0f5;}
+nav.globaltoc{max-height:calc(100vh - 34px);overflow-y:auto;}
+nav.globaltoc::-webkit-scrollbar{width:6px;}
+nav.globaltoc::-webkit-scrollbar-thumb{background:#c7d3e2;border-radius:3px;}
+.toc-group{margin:14px 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);text-transform:uppercase;border-top:1px solid var(--line);padding-top:10px;}
+.toc-group:first-of-type{border-top:none;margin-top:2px;}
+pre.codepage{background:#0f1b2d;color:#d8e4f2;border-radius:10px;padding:16px 18px;overflow:auto;
+  font-size:12.5px;line-height:1.6;font-family:var(--mono);}
+body{margin:0;}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <span class="kicker">论文导读 · 单页合集</span>
+    <h1>Perceptive Humanoid Motion from Simulation</h1>
+    <p class="sub">HALO — 纯仿真数据引擎 + 三层机载自主栈；本页合并总览导读、运动跟踪器精读、运动生成器精读与可运行 Demo</p>
+    <div class="meta">
+      <span class="pill">arXiv: <b>2611.06908</b></span>
+      <span class="pill">机构: <b>Apple</b></span>
+      <span class="pill">提交: <b>2026-11-04</b></span>
+      <span class="pill">结构: <b>单页 · 4 部分</b></span>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="grid">
+    <nav class="toc globaltoc" id="globaltoc">
+      <h4>目录</h4><div class="toc-group">总览导读</div><a href="#d1-tldr">一句话总结</a><a href="#d1-problem">问题与动机</a><a href="#d1-contrib">三大贡献</a><a href="#d1-method">方法与系统架构</a><a href="#d1-data">数据流水线</a><a href="#d1-exp">实验结果</a><a href="#d1-strength">优势总结</a><a href="#d1-limit">局限与展望</a><a href="#d1-code">复现与源码指引</a><a href="#d1-glossary">术语与归属（避免混淆）</a><a href="#d1-ref">参考来源</a><div class="toc-group">运动跟踪器精读</div><a href="#d2-verdict">✓核对结论速览</a><a href="#d2-overview">跟踪器总览</a><a href="#d2-why3">为什么必须三阶段训练</a><a href="#d2-p1">Phase 1：特权专家</a><a href="#d2-p2">Phase 2：多教师蒸馏</a><a href="#d2-p3">Phase 3：多 critic 微调</a><a href="#d2-obs">非对称观测与深度处理</a><a href="#d2-reward">奖励函数精读（Table VII）</a><a href="#d2-actuator">sim-to-real 驱动器建模</a><a href="#d2-dr">域随机化（Table VIII）</a><a href="#d2-term">终止条件与安全惩罚</a><a href="#d2-ref">公式出处索引</a><div class="toc-group">运动生成器精读</div><a href="#d3-overview">生成器总览</a><a href="#d3-io">输入输出与坐标系</a><a href="#d3-arch">非对称编码器-解码器架构</a><a href="#d3-token">Token 化细节</a><a href="#d3-dit">DiT 解码器结构</a><a href="#d3-flow">流匹配训练</a><a href="#d3-async">异步生成 + 训练时前缀条件（核心创新）</a><a href="#d3-hparams">配置表（Table V）</a><a href="#d3-vlm">冻结 vs 微调 VLM（Discussion -G1）</a><a href="#d3-why">为什么必须是流匹配 DiT（而非回归）</a><a href="#d3-ref">公式出处索引</a><div class="toc-group">伪代码与 Demo</div><a href="#d4-code">伪代码与可运行 Demo</a><a href="#d4-pseudocode">halo_training_pseudocode.py</a><a href="#d4-demo">halo_minimal_demo.py</a>
+    </nav>
+    <main>
+      <div class="part-banner" id="part1">
+<span class="part-no">PART 1 / 4</span>
+<span class="part-title">总览导读</span>
+<span class="part-sub">一句话总结、问题动机、三大贡献、方法与实验总览</span>
+</div>
+
+
+<section id="d1-tldr">
+  <h2><span class="n">★</span>一句话总结</h2>
+  <div class="tldr">
+    <p><strong>HALO</strong> 把「收集示教数据」从人类劳动中解耦：用 <strong>Infinigen 程序化生成 1000 个虚拟家庭</strong> + <strong>Kimodo 运动扩散模型</strong> 合成动作，批量渲染出 <strong>300 小时</strong>的「第一视角 RGB + 语言指令 + 全身关节轨迹」配对语料；再训练一个<strong>三层机载自主栈</strong>（VLM 编排器 ~0.5 Hz → 运动生成器 ~3 Hz → 运动跟踪器 50 Hz），在<strong>完全未见过、未扫描</strong>的 6 个真实环境里跑 360 次试验，取得 <strong>91%</strong> 的单任务成功率。</p>
+  </div>
+</section>
+
+<section id="d1-problem">
+  <h2><span class="n">1</span>问题与动机</h2>
+  <p class="sec-desc">为什么「让机器人走进陌生客厅坐下」比「后空翻」更难。</p>
+  <p>仿人机器人会翻跟头、跳舞、奔跑，但「这些动作都是<strong>预先编排</strong>、对着<strong>无需感知</strong>的几何环境执行的」。真正有用的任务发生在<strong>从未被扫描的房间、从未被标注的家具之间</strong>——机器人得先<strong>找到椅子</strong>，才能坐下。感知在这里出现两次、两个抽象层级：</p>
+  <ul>
+    <li><strong>语义层</strong>（决定做什么）：指令指的到底是哪个物体？</li>
+    <li><strong>物理层</strong>（决定怎么动）：座椅在实际位置，机器人必须<strong>精确抵达并转移重心</strong>而不失衡。</li>
+  </ul>
+  <p>核心瓶颈是<strong>数据瓶颈</strong>：把「像素 + 自由语言 → 底层关节指令」的映射，需要<strong>配对监督</strong>（一张第一视角图像 + 一条指令 + 满足它的全身轨迹）。NLP 靠海量文本突破泛化，但「带上下文的全身运动」没有天然语料——每一段都必须<strong>人为制造</strong>。</p>
+  <div class="callout a">
+    <div class="t">现有路线的代价</div>
+    遥操作（ALOHA、TWIST）或可穿戴采集（UMI）都要人<strong>逐段亲手演示</strong>：<strong>1 小时数据 ≈ 至少 1 小时人工</strong>。数据量被人力锁死。
+  </div>
+  <p>HALO 的答案是：<strong>让仿真成为数据引擎</strong>，数据规模随<strong>算力</strong>而非人力增长。</p>
+</section>
+
+<section id="d1-contrib">
+  <h2><span class="n">2</span>三大贡献</h2>
+  <ol>
+    <li><strong>数据生成流水线</strong> — 在仿真中生产第一视角「视觉-语言-运动」episode：<strong>无遥操作、无动作捕捉服、无部署环境扫描</strong>；数据量只受算力约束，训练覆盖 <strong>1000 个程序化生成的家庭</strong>。</li>
+    <li><strong>机载自主栈</strong> — 高层<strong>编排器</strong>决定下一步语义子任务 → 中层<strong>生成器</strong>从当前第一视角输出 5 秒全身运动规划 → 底层<strong>跟踪器</strong>用机载深度+本体感知把规划落进物理世界。<strong>全机载运行</strong>。作者强调：此前没有系统把「感知式底层控制器」与「生成式模型输出的全身运动规划」组合在一起并完全机载运行。</li>
+    <li><strong>在未见过的真实环境完成全身自主</strong> — 6 个训练未见过、也<strong>未扫描/建图</strong>的真实家庭环境、360 次试验，<strong>91% 成功率</strong>，直接 sim-to-real，无目标环境预扫描。</li>
+  </ol>
+</section>
+
+<section id="d1-method">
+  <h2><span class="n">3</span>方法与系统架构</h2>
+  <p class="sec-desc">三层异步级联，全部机载；规划在 Mac mini，控制循环在 Jetson。</p>
+
+  <div class="stack">
+    <div class="layer">
+      <div class="tag"><span>A</span><span class="hz">~0.5 Hz</span></div>
+      <div class="body">
+        <div class="name">编排器 Orchestrator（VLM 任务规划）</div>
+        <div class="d">离架 VLM，约每 2 秒决策一次：把自由语言请求拆成有序子任务序列（sit / go_to / push / crawl / sidewalk …），成功后推进、失败后重试。默认机载跑 <code>Qwen3.6-35B-A3B（4-bit MLX）</code>，可选路由到云端大模型。</div>
+      </div>
+    </div>
+    <div class="arrow">▼ 单个子任务 + 当前第一视角 RGB</div>
+    <div class="layer">
+      <div class="tag"><span>B</span><span class="hz">~3 Hz</span></div>
+      <div class="body">
+        <div class="name">运动生成器 Motion Generator</div>
+        <div class="d">冻结 <code>Qwen3.5-2B</code> VLM 编码器 + 从零训练的 <code>DiT</code> 解码器（流匹配）。输入第一视角 RGB 图 + 子任务文本，输出 5 秒、150 帧、每帧 36 维（29 关节角 + 3 平移 + 4 四元数）的全身运动规划。推理 15 步 Euler，约 152 ms。</div>
+      </div>
+    </div>
+    <div class="arrow">▼ 运动规划（参考轨迹）</div>
+    <div class="layer">
+      <div class="tag"><span>C</span><span class="hz">50 Hz</span></div>
+      <div class="body">
+        <div class="name">运动跟踪器 Motion Tracker</div>
+        <div class="d">用机载<strong>深度图 + 本体感知</strong>把运动规划接地到物理世界，输出 29 个关节位置目标给底层 PD。C++ 实时进程（PREEMPT_RT），TensorRT 部署于 Jetson Orin NX。</div>
+      </div>
+    </div>
+    <div class="arrow">▼ 关节指令 → Unitree G1</div>
+  </div>
+
+  <h3>三层各自的「感知分工」</h3>
+  <ul>
+    <li>前两层解决<strong>语义半区</strong>（「哪把椅子？」）；</li>
+    <li>跟踪器解决<strong>物理半区</strong>（「座椅实际在哪，就精确落在哪」）。</li>
+  </ul>
+
+  <h3>关键设计点</h3>
+  <ul>
+    <li><strong>滚动时域（receding horizon）</strong>：向前规划 5 秒，但每 3 Hz 重新规划，只执行轨迹前段——新鲜观测随时覆盖旧计划。</li>
+    <li><strong>异步生成 + 训练时前缀条件</strong>：生成器算新计划的同时跟踪器执行当前计划；已承诺执行的 <code>P=15</code> 帧（0.5 s）作为<strong>干净 token</strong> 直接注入，模型只去噪剩余 135 帧，从训练上保证相邻计划无缝衔接（而非推理时打补丁）。</li>
+    <li><strong>感知式跟踪器</strong>：把第一视角深度直接喂进底层控制器，使机器人在物理环境偏离生成计划时仍能主动反应——这是对「盲跟踪器」的改进。</li>
+  </ul>
+</section>
+
+<section id="d1-data">
+  <h2><span class="n">4</span>数据流水线</h2>
+  <p class="sec-desc">一条 episode = 场景生成 + 运动合成 + 场景布景 + 第一视角渲染，全程无人。</p>
+
+  <div class="flow">
+    <div class="step"><div class="k">A · 运动生成</div><div class="v">把任务拆成带文本提示/路径点/关键帧的动作片段，用 <b>Kimodo</b> 运动扩散模型逐段生成，再拼接成连续全身轨迹。</div></div>
+    <div class="step"><div class="k">B · 场景布景</div><div class="v">用 <b>Infinigen</b> 程序化生成房间，采样 SE(2) 变换把轨迹+目标物体<strong>无碰撞</strong>嵌入场景。</div></div>
+    <div class="step"><div class="k">C · 第一视角渲染</div><div class="v">硬件匹配的鱼眼镜头（128°×81°，下俯 25°）+ 大量视觉域随机化，仿真器回放渲染。</div></div>
+    <div class="step"><div class="k">D · 训练</div><div class="v">生成器走<strong>模仿学习</strong>，跟踪器走<strong>强化学习</strong>，各用其份。</div></div>
+  </div>
+
+  <h3>语料规模</h3>
+  <ul>
+    <li><strong>300 小时 / 162,698 个 episode</strong>，覆盖 6 项技能（Sit / Go-To / Door / Crouch / Crawl / Push），1000 个程序化家庭（客厅 45% / 办公室 30% / 卧室 25%）。</li>
+    <li>合成这批数据只需 <strong>48 小时 × 250 张 H100</strong>，无人工干预。</li>
+  </ul>
+
+  <h3>两个工程要点</h3>
+  <ul>
+    <li><strong>几何校验过滤</strong>：Kimodo 是纯运动学模型，输出可能脚滑、穿地、漂浮；对每个片段采样 N 条候选，用正运动学校验器（脚滑动、穿地、腾空、关节限位等）打分取最优。</li>
+    <li><strong>光照烘焙（scene baking）</strong>：原生路径追踪太慢（Blender Cycles 13.2 s/帧，Isaac Sim 实时光追 56–87 ms/帧），于是<strong>一次性烘焙</strong>全局光照到自发光纹理，之后可用任意光栅化器交互渲染——烘焙误差中位仅 ~1.5% 灰阶，且可跨 Blender / MuJoCo / Isaac Sim 复用。</li>
+  </ul>
+</section>
+
+<section id="d1-exp">
+  <h2><span class="n">5</span>实验结果</h2>
+  <p class="sec-desc">单任务 6000 次仿真 + 360 次真实试验；消融在 100 个留出仿真环境上以 Sit 为代理指标。</p>
+
+  <h3>5.1 单任务 / 多任务成功率（Table II）</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>类别</th><th>任务</th><th class="num">仿真 (%)</th><th class="num">真实 (%)</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="7"><strong>单任务</strong><br><span style="color:var(--muted);font-size:12px">100 仿真 + 6 真实环境<br>每环境 10 次</span></td><td>Go-To 走到命名物体</td><td class="num">98</td><td class="num">92</td></tr>
+        <tr><td>Sit 坐到椅子</td><td class="num">84</td><td class="num">85</td></tr>
+        <tr><td>Door 侧身过半开门</td><td class="num">91</td><td class="num">93</td></tr>
+        <tr><td>Crouch 下蹲钻桌</td><td class="num">95</td><td class="num">100</td></tr>
+        <tr><td>Crawl 爬行钻桌</td><td class="num">84</td><td class="num">90</td></tr>
+        <tr><td>Push 推箱子</td><td class="num">93</td><td class="num">88</td></tr>
+        <tr class="hl"><td>均值</td><td class="num">91</td><td class="num">91</td></tr>
+        <tr><td rowspan="4"><strong>多任务</strong><br><span style="color:var(--muted);font-size:12px">50 仿真 + 1 真实环境</span></td><td>Door → Go-To</td><td class="num">71</td><td class="num">100</td></tr>
+        <tr><td>Crouch → Sit</td><td class="num">73</td><td class="num">60</td></tr>
+        <tr><td>Crouch → Go-To → Push</td><td class="num">64</td><td class="num">50</td></tr>
+        <tr class="hl"><td>均值</td><td class="num">69</td><td class="num">70</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">多任务链式成功率低于单任务成功率的乘积（如 Door→Go-To 71% vs 89%），说明<strong>子任务并非相互独立</strong>——上一子任务的结束姿态会影响下一子任务的起始观察（例如结束蹲下时头朝向背对箱子，目标离开视野）。</p>
+
+  <h3>5.2 消融（Table III，Sit / 100 留出环境）</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>阶段</th><th>配置</th><th class="num">成功率 (%)</th><th class="num">Δ</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4"><strong>训练场景数</strong></td><td>1000（HALO）</td><td class="num">84</td><td class="num">—</td></tr>
+        <tr><td>100</td><td class="num">81</td><td class="num down">−3</td></tr>
+        <tr><td>10</td><td class="num">64</td><td class="num down">−20</td></tr>
+        <tr><td>1</td><td class="num">43</td><td class="num down">−41</td></tr>
+        <tr><td rowspan="3"><strong>实时分块（RTC）</strong></td><td>训练时条件（HALO）</td><td class="num">84</td><td class="num">—</td></tr>
+        <tr><td>推理时 RTC</td><td class="num">66</td><td class="num down">−18</td></tr>
+        <tr><td>不用 RTC</td><td class="num">24</td><td class="num down">−60</td></tr>
+        <tr><td rowspan="2"><strong>生成器解码器</strong></td><td>流匹配 DiT（HALO）</td><td class="num">84</td><td class="num">—</td></tr>
+        <tr><td>回归解码器</td><td class="num">19</td><td class="num down">−65</td></tr>
+        <tr><td rowspan="2"><strong>运动跟踪器</strong></td><td>带深度（HALO）</td><td class="num">84</td><td class="num">—</td></tr>
+        <tr><td>无深度（仅本体感知）</td><td class="num">74</td><td class="num down">−10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout g">
+    <div class="t">消融读法</div>
+    场景多样性（1→100 提升最猛 43%→81%）、流匹配 DiT 解码器、训练时前缀条件（RTC）、感知深度，四者都是决定成败的关键构件；其中<strong>去掉流匹配（换回归）跌到 19%</strong>、<strong>去掉 RTC 跌到 24%</strong>，代价最重。
+  </div>
+
+  <h3>5.3 与「免遥操作」仿人系统对比（Table I）</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>能力</th><th>ZeroWBC</th><th>VLK</th><th>GRAIL</th><th>TANGO</th><th class="hl">HALO</th></tr></thead>
+      <tbody>
+        <tr><td>自由语言</td><td>✓</td><td>✗</td><td>✗</td><td>✓</td><td class="hl">✓</td></tr>
+        <tr><td>物体交互</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td><td class="hl">✓</td></tr>
+        <tr><td>多步任务</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td class="hl">✓</td></tr>
+        <tr><td>感知式跟踪器</td><td>✗</td><td>✗</td><td>~</td><td>✗</td><td class="hl">✓</td></tr>
+        <tr><td>训练环境数</td><td>n/a</td><td>2</td><td>2</td><td>578</td><td class="hl">1,000</td></tr>
+        <tr><td>留出环境评估</td><td>~</td><td>✗</td><td>~</td><td>✓</td><td class="hl">✓</td></tr>
+        <tr><td>真实试验 / 环境数</td><td>300 / –</td><td>120 / 2</td><td>100 / –</td><td>45 / 3</td><td class="hl">360 / 6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">论文把 HALO 的独特性总结为两点：<strong>在线串联多种技能</strong>，且把<strong>机载外感受感知直接整合进运动跟踪器</strong>。</p>
+</section>
+
+<section id="d1-strength">
+  <h2><span class="n">6</span>优势总结</h2>
+  <ul>
+    <li><strong>数据可扩展</strong>：彻底把数据生产与人类劳动解耦，语料规模随算力线性增长，且每条 episode 由「随机种子 + 轻量布景记录」确定，可换分辨率/相机/物理引擎<strong>重新渲染而不重生成动作</strong>。</li>
+    <li><strong>严格零样本验证协议</strong>：6 个<strong>训练未见过、未扫描</strong>的真实环境、360 次试验，是对比系统中<strong>真实试验与环境数最多</strong>的；留出环境也严格分离（而非同一环境里的新轨迹）。</li>
+    <li><strong>工程完整性</strong>：从「异步生成的无缝拼接」「光照烘焙跨引擎复用」到「系统辨识 + 分级域随机化」「实时 C++ 跟踪器 + lock-free 三重缓冲」，把 sim-to-real 的每个坑都做了针对性处理。</li>
+    <li><strong>明确归因与诚实局限</strong>：清晰区分了本文贡献（HALO）与第三方组件（Infinigen、Kimodo、Qwen、Isaac Lab、LiteAnyStereo、SimBa、OmniXtreme 等），并在 Discussion 里记录了冻结 vs 微调 VLM、地毯/地板随机化等真实部署经验。</li>
+  </ul>
+</section>
+
+<section id="d1-limit">
+  <h2><span class="n">7</span>局限与展望</h2>
+  <ul>
+    <li><strong>任务设计仍需人工</strong>：加一项新任务，仍需人来写提示词、标定运动序列关键帧——技能库增长仍受限于人的编写速度。</li>
+    <li><strong>纯视觉、无接触感知</strong>：物体一旦离开视野或被遮挡就失去信号，接触密集任务退化；触觉是自然解法。</li>
+    <li><strong>生成器↔跟踪器接口过窄</strong>：跟踪器只「跟随」运动规划，不知规划意图；把「期望的未来世界状态」下传是下一步。</li>
+    <li><strong>编排层较简单</strong>：技能库变大后需要更强的 agentic 系统（搜索、原地转身等恢复行为以增强多步链式鲁棒性）。</li>
+  </ul>
+</section>
+
+<section id="d1-code">
+  <h2><span class="n">8</span>复现与源码指引</h2>
+  <p class="sec-desc">论文代码与视频在项目主页；本地 <code>Source.tar.gz</code> 为 arXiv 的 LaTeX 源码（<code>main.tex / appendix.tex / figures/</code>），不含运行时代码。</p>
+  <div class="callout g">
+    <div class="t">代码 / 视频 / BibTeX</div>
+    项目主页：<a href="https://apple-aiml-research.github.io/ml-halo/" target="_blank" rel="noopener">https://apple-aiml-research.github.io/ml-halo/</a>（含 <strong>Code / Video / BibTeX</strong> 入口）。
+  </div>
+
+  <h3>技术栈速查（均来自论文，属本文使用/引用的组件）</h3>
+  <div class="chips">
+    <span class="chip mine">Unitree G1</span>
+    <span class="chip third">Infinigen（场景）</span>
+    <span class="chip third">Kimodo（运动扩散）</span>
+    <span class="chip third">Isaac Sim 5.1 / Isaac Lab / MuJoCo</span>
+    <span class="chip third">Qwen3.5-2B（生成器编码器）</span>
+    <span class="chip third">Qwen3.6-35B-A3B（编排器）</span>
+    <span class="chip third">DiT + Flow Matching</span>
+    <span class="chip third">SimBa residual MLP</span>
+    <span class="chip third">LiteAnyStereo（深度）</span>
+    <span class="chip third">OAK-1W + RealSense D435i</span>
+    <span class="chip third">Mac mini M4 Pro + Jetson Orin NX</span>
+    <span class="chip third">ZeroMQ + protobuf（halo_comm）</span>
+  </div>
+
+  <h3>论文内的「代码级」要点（非仓库源码，仅作理解用）</h3>
+
+  <h4>① 生成器：流匹配训练损失（式 2，异步前缀条件）</h4>
+  <p>前 <code>P=15</code> 帧是已承诺执行的干净帧，只对剩余 <code>H−P</code> 帧算损失；模型学到「续写任意前缀」，相邻规划无缝衔接。</p>
+  <pre><code># 概念示意（据论文 Eq.2 转写，非官方实现）
+# x_s = s·x1 + (1−s)·x0         （s ~ Beta(1.5, 1)，流匹配混噪）
+# 前缀 P 帧保持干净：tilde_x[:P] = x1[:P]，tilde_s[:P] = 1
+# loss = mean_{τ=P+1..H} || v_φ(tilde_x, tilde_s, c)[τ] − (x1 − x0)[τ] ||²</code></pre>
+
+  <h4>② 跟踪器：系统辨识的 PD 增益（式 5）</h4>
+  <pre><code># 据论文 Eq.5：由电机转子惯量 I_j 推导名义刚度/阻尼，保证统一自然频率
+# ωn = 10 Hz (20π rad/s)，阻尼比 ζ = 2.0
+# k_p,j = I_j · ωn²
+# k_d,j = 2·ζ·I_j·ωn
+# α_j  = 0.25·τ_max,j / k_p,j        （动作扭矩归一化尺度）
+# q_t^tar = q^0 + α ⊙ a_t           （策略输出目标位置）</code></pre>
+
+  <h4>③ 跟踪器：多 critic 优势归一化（式 4）</h4>
+  <pre><code># 据论文 Eq.4：共享 actor，每技能族一个 critic，优势按各自 batch 标准化
+# A_hat_{i,t} = (A_{i,t} − μ_k(i)) / (σ_k(i) + ε)</code></pre>
+
+  <h4>④ 编排器：论文给出的系统提示词（节选）</h4>
+  <p>编排器把自由语言请求映射到「机器人可执行的子任务」，输出固定 JSON schema，每步命名一个已有技能。</p>
+  <pre><code>SUBTASKS (each maps to a generator prompt):
+  go_to_chair()  - walk to a chair ... stop about a metre in front of it.
+  sit()          - sit down on a seat directly ahead with a clear path.
+  crouch_under() - pass under an obstacle by bending the knees.
+  crawl_through()- crawl under an obstacle too low to crouch under.
+  sidewalk()     - side-step through a half-open door or a tight gap.
+  push_box()     - push a box directly in front of the robot toward the goal.
+  ...
+
+TRANSITION TOOLS (pick ONE per check):
+  set_plan(steps) / complete_step(success) / retry_step() /
+  insert_step(subtask) / ask_operator(question) / finish_mission()</code></pre>
+
+  <h4>⑤ 进程通信（Fig. 7，halo_comm）</h4>
+  <p>生成器从跟踪器拉取 <code>get_state / get_trim</code>，回写 <code>put_plan</code>；编排器下发 <code>subtask</code>、接收 <code>obs / gen_status</code>；Web GUI 订阅 <code>state / obs / subtask / plan</code>。中间件基于 ZeroMQ + protobuf，订阅者只保留最新消息。</p>
+</section>
+
+<section id="d1-glossary">
+  <h2><span class="n">9</span>术语与归属（避免混淆）</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>名称</th><th>是什么</th><th>归属</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HALO</strong></td><td>本文提出的仿人自主系统（数据管线 + 三层机载栈）</td><td><span class="badge paper">本文</span></td></tr>
+        <tr><td>Kimodo</td><td>可控人体运动扩散生成模型（用于合成动作）</td><td><span class="badge third">引用</span></td></tr>
+        <tr><td>Infinigen</td><td>程序化室内场景生成器（用于生成 1000 个房间）</td><td><span class="badge third">引用</span></td></tr>
+        <tr><td>Isaac Sim / Isaac Lab / MuJoCo</td><td>渲染与物理仿真框架（渲染 / 跟踪器训练 / 部署回放）</td><td><span class="badge third">引用</span></td></tr>
+        <tr><td>Qwen3.5-2B / Qwen3.6-35B-A3B</td><td>生成器编码器 / 编排器所用 VLM</td><td><span class="badge third">引用</span></td></tr>
+        <tr><td>DiT + Flow Matching</td><td>生成器解码器架构与训练范式</td><td><span class="badge third">引用</span></td></tr>
+        <tr><td>SimBa / LiteAnyStereo</td><td>跟踪器 MLP 结构 / 机载立体匹配深度</td><td><span class="badge third">引用</span></td></tr>
+        <tr><td>OmniXtreme / RPL / BeyondMimic / ResMimic / MaskedMimic</td><td>驱动器建模、感知深度、奖励设计等参考方法</td><td><span class="badge third">引用</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">时间线说明：论文为 <strong>arXiv:2611.06908，v1 提交于 2026-11-04</strong>；本导读基于当日 arXiv HTML 全文 + 项目主页整理。</p>
+</section>
+
+<section id="d1-ref">
+  <h2><span class="n">10</span>参考来源</h2>
+  <div class="src-list">
+    <p>• 论文摘要页：<a href="https://arxiv.org/abs/2611.06908" target="_blank" rel="noopener">https://arxiv.org/abs/2611.06908</a></p>
+    <p>• 论文全文（HTML）：<a href="https://arxiv.org/html/2611.06908v1" target="_blank" rel="noopener">https://arxiv.org/html/2611.06908v1</a></p>
+    <p>• 项目主页（代码 / 视频 / BibTeX）：<a href="https://apple-aiml-research.github.io/ml-halo/" target="_blank" rel="noopener">https://apple-aiml-research.github.io/ml-halo/</a></p>
+    <p>• DOI：<a href="https://doi.org/10.48550/arXiv.2611.06908" target="_blank" rel="noopener">10.48550/arXiv.2611.06908</a></p>
+  </div>
+</section>
+
+<div class="part-banner" id="part2">
+<span class="part-no">PART 2 / 4</span>
+<span class="part-title">运动跟踪器精读</span>
+<span class="part-sub">三阶段训练、非对称观测、奖励函数、sim-to-real 驱动器建模与公式核对</span>
+</div>
+
+
+<section id="d2-verdict">
+  <h2><span class="n">✓</span>核对结论速览</h2>
+  <p class="sec-desc">本轮对 <code>main.tex</code> + <code>appendix.tex</code> 的公式原文与上一版导读逐条比对。</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>项</th><th>核对结果</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>系统名 <code>\sysname</code></td><td class="ok">✓ HALO</td><td><code>\textsc{HALO}</code>（preamble.tex:94）</td></tr>
+        <tr><td>真实世界单任务均值 <code>\realSR</code></td><td class="ok">✓ 91%</td><td><code>\newcommand{\realSR}{91}</code>（preamble.tex:95），与导读一致</td></tr>
+        <tr><td>Eq.1 流匹配混噪</td><td class="ok">✓ 一致</td><td><code>x_s = s·x₁ + (1−s)·x₀</code></td></tr>
+        <tr><td>Eq.2 生成器损失</td><td class="note">△ 需精确化</td><td>导读伪代码省略了归一化因子 <code>1/(D·(H−P))</code>，本页给出精确形式</td></tr>
+        <tr><td>Eq.3 蒸馏损失</td><td class="ok">✓ 一致</td><td>MSE 于「学生均值动作 vs 路由专家均值动作」</td></tr>
+        <tr><td>Eq.4 优势归一化</td><td class="ok">✓ 一致</td><td><code>(A − μ_k)/ (σ_k + ε)</code></td></tr>
+        <tr><td>Eq.5 PD 增益</td><td class="ok">✓ 一致</td><td><code>k_p=Iω_n², k_d=2ζIω_n, α=0.25τ_max/k_p</code></td></tr>
+        <tr><td>奖励表（15 项）</td><td class="ok">✓ 一致</td><td>误差定义、<code>g_hand</code> 门控、权重全部相符</td></tr>
+        <tr><td>域随机化表（三组）</td><td class="ok">✓ 一致</td><td>Phase 1–2 窄 / Phase 3 宽，数值相符</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout b"><div class="t">结论</div>上一版导读<strong>无事实性错误</strong>；唯一需要精确化的点是 Eq.2 的 <code>1/(D(H−P))</code> 归一化（导读已标注为「概念示意」）。本页为逐段精读与精确公式。</div>
+</section>
+
+<section id="d2-overview">
+  <h2><span class="n">1</span>跟踪器总览</h2>
+  <p class="sec-desc">运动跟踪器是三层栈的最底层，把「运动规划」变成「物理可执行的关节指令」。</p>
+  <ul>
+    <li><strong>频率</strong>：50 Hz 策略；底层 PD 以 200 Hz 仿真（每个策略步 4 个物理子步），硬件上由机载电机控制器跟踪。</li>
+    <li><strong>输入</strong>：运动规划的即将到来帧、关节位置/速度、IMU 读数、下视 RealSense D435i 的深度图。</li>
+    <li><strong>输出</strong>：29 个目标关节位置，交给底层 PD 控制器。</li>
+    <li><strong>部署</strong>：TensorRT + C++ 实时进程（<code>PREEMPT_RT</code> 内核），运行于 Jetson Orin NX。</li>
+  </ul>
+  <h3>网络结构（Fig.6 / Table VI）</h3>
+  <ul>
+    <li><strong>1D 时间 CNN</strong>：编码 30 步本体感知历史 + 未来 30 帧规划（历史编码器 <code>[32,64,128]</code>）。</li>
+    <li><strong>2D 深度 CNN</strong>：编码 48×84 深度图（空间编码器 <code>[16,32,64,128]</code>，stride-2）。</li>
+    <li><strong>SimBa 残差 MLP</strong>（<code>2×512</code>，pre-LayerNorm + GELU 前馈块 + 线性输出头）：两路特征 + 当前状态 + 5 帧规划 lookahead → 29 个目标关节位置。</li>
+  </ul>
+  <div class="callout a"><div class="t">关键点</div>跟踪器只观测<strong>机载可用</strong>信息（无全局位置、无物体/地形坐标），几何信息全部从深度图推断——这是它与「盲跟踪器」的本质区别。</div>
+</section>
+
+<section id="d2-why3">
+  <h2><span class="n">2</span>为什么必须三阶段训练</h2>
+  <p>论文明确给出「从零训练单一深度条件策略会失败」的三条原因：</p>
+  <ol>
+    <li><strong>接触动力学差异大</strong>：不同技能（行走、爬行、推箱、坐）的接触模式差别极大。</li>
+    <li><strong>奖励量纲差异大</strong>：含物体奖励的技能（Push/Sit）回报尺度与纯运动技能不同，单一共享 critic 会拉偏策略梯度。</li>
+    <li><strong>深度渲染拖慢早期探索</strong>：RL 早期加入深度渲染会显著拖慢探索。</li>
+  </ol>
+  <p>因此拆成三个阶段，训练框架统一为 <strong>Isaac Lab</strong>。</p>
+</section>
+
+<section id="d2-p1">
+  <h2><span class="n">3</span>Phase 1：特权专家</h2>
+  <p class="sec-desc">Privileged Experts —— 每个技能族单独训一个 PPO 专家，用「作弊级」特权观测。</p>
+  <div class="phase">
+    <div class="ph">目标<span>避免异构行为之间的负迁移（negative transfer）</span></div>
+    <div class="pc">
+      <ul>
+        <li>按技能族分三个专家：<strong>运动与越障</strong>（Go-To / Door / Crouch / Crawl + 重定向的人类动作片段）、<strong>物体操作</strong>（Push）、<strong>物体交互</strong>（Sit）。</li>
+        <li>训练数据：合成轨迹 + LAFAN1 人类动作片段重定向到 Unitree G1。</li>
+        <li>每步输出 50 Hz 关节位置目标，由底层 PD 执行。</li>
+      </ul>
+      <h4>特权观测（无噪声仿真状态）</h4>
+      <ul>
+        <li>基座线速度/角速度、投影重力、关节位置/速度、上一动作。</li>
+        <li>全部 14 条被跟踪链路的 3D 位姿（骨盆系）、骨盆位姿误差。</li>
+        <li>10 帧（0.2 s）未来参考窗口 + 30 步（0.6 s）历史。</li>
+        <li><strong>局部高度图</strong>：1.6 m × 1.0 m、0.1 m 分辨率（17×11），按 RPL 做法<strong>相对脚测量高度</strong>，使蹲下/坐下时高程轮廓保持稳定。</li>
+      </ul>
+      <h4>奖励与采样</h4>
+      <ul>
+        <li>共享<strong>模仿奖励</strong>：惩罚关键运动链路的跟踪误差（见 §8 奖励表）。</li>
+        <li>物体类专家额外加<strong>手部接近度 + 物体位移</strong>奖励（纯位姿模仿无法察觉「手在空中划、物体不动」的失败）。</li>
+        <li>起步帧<strong>按各段失败率加权采样</strong>，聚焦困难转移段。</li>
+      </ul>
+      <h4>超参（Table VI 第 1 列）</h4>
+      <ul>
+        <li>PPO；8192 并行环境（1 GPU）；24 rollout 步/环境；50,000 迭代。</li>
+        <li>学习率 1e−3；5 epoch / 8 mini-batch；clip 0.2 / entropy 0.008；γ 0.99 / λ 0.95。</li>
+        <li>网络：历史编码器 <code>[64,128,128]</code>，空间输入 17×11 高度图（2D CNN <code>[32,64,128]</code>），SimBa MLP <code>3×768</code>，参考 lookahead 10 帧。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="d2-p2">
+  <h2><span class="n">4</span>Phase 2：多教师蒸馏</h2>
+  <p class="sec-desc">Multi-teacher Distillation —— 把多个特权专家蒸馏进一个「只用机载传感器」的学生。</p>
+  <div class="phase">
+    <div class="ph">目标<span>单学生，仅用机载输入（运动规划 + 第一视角深度 + 本体感知 + IMU）</span></div>
+    <div class="pc">
+      <ul>
+        <li>共享场景含平地、家具、可移动物体。</li>
+        <li><strong>实例路由</strong>：每个仿真实例按当前技能 <code>k(i)</code> 路由到对应专家 <code>π^{teacher}_{k(i)}</code>，避免「动作平均」的混合伪影。</li>
+        <li>DAgger 混合：<strong>20% 教师驱动 + 80% 学生驱动</strong> 的 rollout。</li>
+      </ul>
+      <div class="eq"><span class="tag">Eq.3 蒸馏损失（appendix.tex:295，标签 eq:tracker_distill）</span>
+        <var>L</var><sub>distill</sub>(<var>θ</var>) = <var>E</var><sub>i,t</sub>[ ‖ <var>μ</var><sub>θ</sub>(<var>o</var><sup>stu</sup><sub>i,t</sub>) − <var>μ</var><sup>teacher</sup><sub>k(i)</sub>(<var>o</var><sup>priv</sup><sub>i,t</sub>) ‖² ]
+      </div>
+      <p>即：最小化「学生均值动作」与「被路由专家的均值动作」之间的平方误差（MSE），下标 <var>i,t</var> 为实例与时间步。</p>
+      <h4>超参（Table VI 第 2 列）</h4>
+      <ul>
+        <li>DAgger（20% 教师）；4096 并行环境（1 GPU）；32 rollout 步/环境；30,000 迭代；学习率 1e−4。</li>
+        <li>网络：历史编码器 <code>[32,64,128]</code>，空间输入 48×84 深度图（2D CNN <code>[16,32,64,128]</code>），SimBa MLP <code>2×512</code>，lookahead 5 帧。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="d2-p3">
+  <h2><span class="n">5</span>Phase 3：多 critic 微调</h2>
+  <p class="sec-desc">Multi-critic Fine-tuning —— 直接用 RL 在带深度的学生上继续训，补齐蒸馏的上限。</p>
+  <div class="phase">
+    <div class="ph">目标<span>克服「蒸馏受教师能力上限」+「部分可观测的残余跟踪误差」</span></div>
+    <div class="pc">
+      <ul>
+        <li>Actor 从 Phase 2 学生初始化，PPO + 深度渲染在环，<strong>4 张 H100、16,384 环境</strong>。</li>
+        <li><strong>多 critic PPO</strong>：actor 跨技能共享；每个技能族一个独立特权 critic <code>{V_ψk}</code>，从 Phase 1 专家的 critic 初始化，<strong>只在自身技能的样本上更新</strong>，优势在各自技能 batch 内独立标准化。</li>
+      </ul>
+      <div class="eq"><span class="tag">Eq.4 优势归一化（appendix.tex:302，标签 eq:tracker_multicritic）</span>
+        Â<sub>i,t</sub> = ( A<sub>i,t</sub> − <var>μ</var><sub>k(i)</sub> ) / ( <var>σ</var><sub>k(i)</sub> + <var>ε</var> )
+      </div>
+      <p>其中 <var>μ</var><sub>k</sub>、<var>σ</var><sub>k</sub> 是技能 <var>k</var> 优势的均值与标准差；共享 actor 用归一化后的优势 Â<sub>i,t</sub> 跨技能更新，防止高量级回报主导梯度。</p>
+      <h4>超参（Table VI 第 3 列）</h4>
+      <ul>
+        <li>Multi-critic PPO；16,384 环境（4 GPU）；24 rollout 步；50,000 迭代；学习率 3e−4；clip 0.2 / entropy 0.001；γ 0.99 / λ 0.95。</li>
+        <li>网络与 Phase 2 相同（48×84 深度、<code>[32,64,128]</code> 历史、SimBa <code>2×512</code>、lookahead 5 帧）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="d2-obs">
+  <h2><span class="n">6</span>非对称观测与深度处理</h2>
+  <p class="sec-desc">「专家/critic 看特权状态，学生看机载噪声」——这是 actor-critic 非对称训练的关键。</p>
+  <h3>跟踪的 14 条链路</h3>
+  <p>骨盆（IMU 锚点）、躯干，以及左右髋/膝/踝/肩/肘/腕（共 14 条）；其中<strong>双踝 + 双腕</strong>构成末端集合 <var>B</var><sub>ee</sub>。</p>
+  <h3>观测对比</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>观测</th><th>Phase 1 专家 / Phase 3 critic（特权）</th><th>可部署学生（机载）</th></tr></thead>
+      <tbody>
+        <tr><td>基座速度/角速度、链路位姿</td><td>✓ 无噪声世界系速度 + 14 链路 3D 位姿</td><td>✗ 全部丢弃，仅噪声 IMU 角速度 + 重力</td></tr>
+        <tr><td>关节</td><td>位置 + 速度（无噪声）</td><td>位置 + 速度（加噪）</td></tr>
+        <tr><td>上一动作</td><td>✓</td><td>✓</td></tr>
+        <tr><td>参考窗口</td><td>10 帧（0.2 s）未来参考 + 末端误差</td><td>5 帧（0.1 s）参考 + 未来 30 帧规划</td></tr>
+        <tr><td>骨盆误差</td><td>位姿误差</td><td>仅朝向误差</td></tr>
+        <tr><td>历史</td><td>30 步</td><td>30 步</td></tr>
+        <tr><td>空间几何</td><td>17×11 高度图（含地形/物体）</td><td>48×84 深度图</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>仿真深度 vs 机载深度</h3>
+  <ul>
+    <li><strong>仿真</strong>：标准 ray-caster 会「看穿」自己身体，故用两遍 Warp ray-caster，同时查询场景网格与机器人关节连杆网格、取更近命中，得到真实<strong>自遮挡</strong>；深度 clip 到 [0.2, 2.5] m 后做 <code>log(1+d)</code> 映射。</li>
+    <li><strong>机载</strong>：关闭 D435i 主动红外点阵，把左右红外原始图（30 Hz）送入 <strong>LiteAnyStereo</strong>（7.6M 参数，TensorRT FP16），得到干净视差→度量深度，只对有效像素均值下采样到 48×84，缺失映射到 2.5 m 远平面，clip + log 后经 lock-free 三重缓冲交给 50 Hz 控制环。</li>
+  </ul>
+</section>
+
+<section id="d2-reward">
+  <h2><span class="n">7</span>奖励函数精读（Table VII）</h2>
+  <p class="sec-desc">Phase 1 与 Phase 3 优化的完整奖励，共 15 项、三组。</p>
+  <h3>误差定义</h3>
+  <div class="eq"><span class="tag">表头定义（appendix.tex:353）</span>
+    <var>e</var><sub>p,b</sub> = <var>p</var><sup>ref</sup><sub>b</sub> − <var>p</var><sub>b</sub>，
+    <var>e</var><sub>R,b</sub> = Log( <var>R</var><sup>ref</sup><sub>b</sub> <var>R</var><sub>b</sub><sup>⊤</sup> )，
+    <var>e</var><sub>v,b</sub> = <var>v</var><sup>ref</sup><sub>b</sub> − <var>v</var><sub>b</sub>，
+    <var>e</var><sub>ω,b</sub> = <var>ω</var><sup>ref</sup><sub>b</sub> − <var>ω</var><sub>b</sub>
+    <br>手部门控：<var>g</var><sub>hand</sub> = exp( −( <var>d</var><sub>hand</sub>/0.3 )² )，其中 <var>d</var><sub>hand</sub> = min<sub>h∈wrists</sub> ‖ <var>p</var><sub>h</sub> − <var>p</var><sub>obj</sub> ‖
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>组</th><th>奖励项</th><th>表达式（简化）</th><th class="c">权重</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="6">运动跟踪</td><td>骨盆位置</td><td class="num">exp(−‖e_{p,pelvis}‖² / 0.3²)</td><td class="c">1.0</td></tr>
+        <tr><td>骨盆朝向</td><td class="num">exp(−‖e_{R,pelvis}‖² / 0.4²)</td><td class="c">1.0</td></tr>
+        <tr><td>链路位置</td><td class="num">exp(−(1/|B|)Σ‖ẽ_{p,b}‖² / 0.3²)</td><td class="c">1.0</td></tr>
+        <tr><td>链路朝向</td><td class="num">exp(−(1/|B|)Σ‖ẽ_{R,b}‖² / 0.4²)</td><td class="c">1.0</td></tr>
+        <tr><td>链路线速度</td><td class="num">exp(−(1/|B|)Σ‖e_{v,b}‖² / 0.5²)</td><td class="c">1.0</td></tr>
+        <tr><td>链路角速度</td><td class="num">exp(−(1/|B|)Σ‖e_{ω,b}‖² / 1.5²)</td><td class="c">1.0</td></tr>
+        <tr><td rowspan="3">物体交互</td><td>物体位置</td><td class="num">g_hand · exp(−‖e_{p,obj}‖² / 0.3²)</td><td class="c">1.0</td></tr>
+        <tr><td>物体朝向</td><td class="num">g_hand · exp(−‖e_{R,obj}‖² / 0.4²)</td><td class="c">1.0</td></tr>
+        <tr><td>物体掉落</td><td class="num">g_hand · max(0, z_ref − z − 0.15)</td><td class="c">−1.0</td></tr>
+        <tr><td rowspan="6">正则/安全</td><td>动作速率</td><td class="num">‖a_t − a_{t−1}‖²₂</td><td class="c">−0.05</td></tr>
+        <tr><td>关节限位</td><td class="num">Σ_j max(0, q_j−q_j^max, q_j^min−q_j)</td><td class="c">−100</td></tr>
+        <tr><td>非预期接触</td><td class="num">Σ_{b∉B_ee} 𝕀(‖f_b^contact‖ &gt; 1 N)</td><td class="c">−0.1</td></tr>
+        <tr><td>膝盖制动功率</td><td class="num">Σ_{j∈knees} max(0, −τ_j q̇_j − 150)² / 500²</td><td class="c">−10.0</td></tr>
+        <tr><td>站立脚滑动</td><td class="num">Σ_{f∈feet} ‖v_f^xy‖ · 𝕀_stance(f)</td><td class="c">−0.2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout g">
+    <div class="t">读懂三个设计</div>
+    <ul style="margin:4px 0">
+      <li><strong>相对误差 ẽ</strong>：链路目标对齐到「当前水平骨盆位置 + 偏航」，避免水平漂移被惩罚两次。</li>
+      <li><strong>g_hand 门控</strong>：只有手靠近物体（&lt;0.3 m 量级）才奖励移动物体，防止「手在空中挥、物体不动」的作弊。</li>
+      <li><strong>膝盖制动功率惩罚</strong>：<code>max(0, −τq̇ − 150)²/500²</code>，150 W 死区，防止策略利用仿真器静默截断扭矩、真机触发过流保护。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="d2-actuator">
+  <h2><span class="n">8</span>sim-to-real 驱动器建模</h2>
+  <p class="sec-desc">核心思想：<strong>先做系统辨识，再围绕辨识到的真实动力学做窄带域随机化</strong>。</p>
+  <h3>系统辨识 + PD 控制（Eq.5）</h3>
+  <div class="eq"><span class="tag">Eq.5 PD 增益（appendix.tex:440，标签 eq:pd_gains）</span>
+    <var>k</var><sub>p,j</sub> = <var>I</var><sub>j</sub> <var>ω</var><sub>n</sub>² ，&nbsp;
+    <var>k</var><sub>d,j</sub> = 2<var>ζ</var> <var>I</var><sub>j</sub> <var>ω</var><sub>n</sub> ，&nbsp;
+    <var>α</var><sub>j</sub> = 0.25 <var>τ</var><sub>max,j</sub> / <var>k</var><sub>p,j</sub>
+  </div>
+  <div class="eq"><span class="tag">动作缩放（appendix.tex:443）</span>
+    <var>q</var><sup>tar</sup><sub>t</sub> = <var>q</var><sup>0</sup> + <var>α</var> ⊙ <var>a</var><sub>t</sub>
+  </div>
+  <ul>
+    <li><var>ω</var><sub>n</sub> = 10 Hz（20π rad/s），阻尼比 <var>ζ</var> = 2.0，由每个电机的转子惯量 <var>I</var><sub>j</sub> 推导名义刚度/阻尼，保证全关节<strong>统一自然频率与阻尼比</strong>。</li>
+    <li><var>α</var><sub>j</sub> 按扭矩限幅 <var>τ</var><sub>max,j</sub> 做动作缩放（0.25 系数），策略输出目标位置。</li>
+  </ul>
+  <h3>为什么必须系统辨识（论文实测）</h3>
+  <ul>
+    <li>G1 的出厂仿真模型<strong>缺电池、低估髋关节转子惯量、假设理想无延迟 PD</strong>。</li>
+    <li>真机电机只提供指令刚度的 <strong>78–90%</strong>，端到端环延迟 <strong>25–30 ms</strong>；踝/腰并联机构有效惯量与摩擦高于串联关节。</li>
+    <li>对 Unitree G1（含 Mac mini 机箱 + 头相机，<strong>37.56 kg</strong>）回放开环轨迹拟合各关节刚度/阻尼/转子电枢/扭矩限幅/传输延迟。</li>
+  </ul>
+  <div class="callout g">
+    <div class="t">辨识收益（论文数字）</div>
+    拟合后的关节跟踪误差<strong> 26.9% → 10.1%（−62%）</strong>；行走的短时预测误差降低约 1/3；并让 Phase 3 的域随机化能围绕真实动力学用<strong>窄、真实</strong>区间，而非让策略过度保守的宽区间。
+  </div>
+</section>
+
+<section id="d2-dr">
+  <h2><span class="n">9</span>域随机化（Table VIII）</h2>
+  <p class="sec-desc">两级调度：Phase 1–2 保持窄（保教师保真度），Phase 3 放宽。三组参数如下。</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>参数</th><th>Phase 1–2</th><th>Phase 3</th></tr></thead>
+      <tbody>
+        <tr><td>PD 刚度 / 阻尼尺度</td><td class="num">1.0 / 1.0</td><td class="num">[0.85,1.15] / [0.75,1.3]</td></tr>
+        <tr><td>电机电枢尺度</td><td class="num">1.0</td><td class="num">[0.90,1.20]</td></tr>
+        <tr><td>关节扭矩限幅尺度</td><td class="num">1.0</td><td class="num">[0.80,1.05]</td></tr>
+        <tr><td>默认关节偏移 (rad)</td><td class="num">±0.01</td><td class="num">±0.01</td></tr>
+        <tr><td>指令延迟 (ms)</td><td class="num">[5,25]</td><td class="num">[15,40]</td></tr>
+        <tr><td>躯干质心 Δx / Δy,z (m)</td><td class="num">±0.025 / ±0.05</td><td class="num">±0.025 / ±0.05</td></tr>
+        <tr><td>肢体质量尺度</td><td class="num">1.0</td><td class="num">[0.90,1.10]</td></tr>
+        <tr><td>外部速度推搡 (m/s)</td><td class="num">±0.50</td><td class="num">±0.50</td></tr>
+        <tr><td>地面摩擦（静/动）</td><td class="num">[0.3,1.6] / [0.3,1.2]</td><td class="num">[0.3,1.6] / [0.3,1.2]</td></tr>
+        <tr><td>地面恢复系数</td><td class="num">[0.0,0.4]</td><td class="num">[0.0,0.5]</td></tr>
+        <tr><td>地面刚度 (kN/m) / ζ</td><td class="num">rigid（刚性）</td><td class="num">[1.3,6.5] / [0.3,1.0]</td></tr>
+        <tr><td>物体附加质量 (kg) / 摩擦</td><td class="num">[0.0,0.5] / [0.6,0.8]</td><td class="num">[0.0,0.5] / [0.6,0.8]</td></tr>
+        <tr><td>IMU ω_b (rad/s) / 重力噪声</td><td class="num">±0.20 / ±0.05</td><td class="num">±0.20 / ±0.05</td></tr>
+        <tr><td>关节 q (rad) / q̇ (rad/s) 噪声</td><td class="num">±0.01 / ±0.50</td><td class="num">±0.01 / ±0.50</td></tr>
+        <tr><td>相机安装偏移</td><td class="num">±2.5 cm, ±2.5°</td><td class="num">±2.5 cm, ±2.5°</td></tr>
+        <tr><td>立体散斑 σ(d) / 偏置 (m)</td><td class="num">0.001 d² / ±0.01</td><td class="num">0.001 d² / ±0.01</td></tr>
+        <tr><td>像素 dropout / 帧延迟</td><td class="num">3% / 1–3</td><td class="num">3% / 1–3</td></tr>
+        <tr><td>遮挡物 / 侧边掩码</td><td class="num">0–2 / ≤12 列</td><td class="num">0–2 / ≤12 列</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout a">
+    <div class="t">地毯问题（部署实感）</div>
+    只训刚性地面，厚地毯会把脚陷下 1–2 cm，被刚性策略误判为「倾斜扰动」而反复挪脚；反之无低摩擦随机化时，积灰木地板/光滑层压板会打滑。同时随机化地面摩擦与接触柔度（刚度 + 阻尼）+ Phase 3 站立脚滑动惩罚，才能「厚地毯站稳、滑地抓牢」。
+  </div>
+</section>
+
+<section id="d2-term">
+  <h2><span class="n">10</span>终止条件与安全惩罚</h2>
+  <h3>失败判据</h3>
+  <ul>
+    <li>任意时刻<strong>骨盆倾角 &gt; 60°</strong> 或 <strong>骨盆高度 &lt; 0.30 m</strong> 持续 ≥1 s → 判失败。</li>
+  </ul>
+  <h3>分阶段 3D 截止</h3>
+  <ul>
+    <li><strong>Phase 1</strong>（专家有全局位置）：严格 3D 截止——骨盆 0.5 m、末端 B_ee 0.3 m。</li>
+    <li><strong>Phase 2–3</strong>（学生无全局位置、天然水平漂移）：放宽骨盆 3D 截止到 0.8 m，改查垂直漂移（骨盆 0.3 m、末端 0.375 m），避免合法越障被误杀。</li>
+  </ul>
+  <h3>关键安全惩罚（来自 §7 奖励表）</h3>
+  <ul>
+    <li><strong>非预期接触</strong>（末端以外链路接触力 &gt; 1 N，权重 −0.1）。</li>
+    <li><strong>膝盖制动功率</strong>（再生制动 &gt; 150 W 死区即罚，权重 −10.0），保护电机驱动器不过流。</li>
+    <li><strong>站立脚滑动</strong>（支撑脚水平速度，权重 −0.2）。</li>
+    <li><strong>动作速率</strong>（−0.05）：论文强调它是<strong>真机稳定性的最强预测器</strong>——不加够动作速率正则 + 随机指令延迟，高频动作与传输延迟/关节静摩擦耦合会导致踝、腕可闻振动。</li>
+  </ul>
+</section>
+
+<section id="d2-ref">
+  <h2><span class="n">11</span>公式出处索引</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>公式</th><th>标签</th><th>出处（appendix.tex 行号）</th></tr></thead>
+      <tbody>
+        <tr><td>Eq.1 流匹配混噪 <code>x_s = s·x₁+(1−s)·x₀</code></td><td class="num">—</td><td class="num">247</td></tr>
+        <tr><td>Eq.2 生成器训练损失</td><td class="num">—</td><td class="num">261</td></tr>
+        <tr><td>Eq.3 蒸馏损失</td><td class="num">eq:tracker_distill</td><td class="num">295</td></tr>
+        <tr><td>Eq.4 多 critic 优势归一化</td><td class="num">eq:tracker_multicritic</td><td class="num">302</td></tr>
+        <tr><td>Eq.5 PD 增益 + 动作缩放</td><td class="num">eq:pd_gains</td><td class="num">440 / 443</td></tr>
+        <tr><td>奖励表 Table VII</td><td class="num">tab:tracker_rewards</td><td class="num">351–384</td></tr>
+        <tr><td>域随机化 Table VIII</td><td class="num">tab:tracker_dr</td><td class="num">395–432</td></tr>
+        <tr><td>跟踪器超参 Table VI</td><td class="num">tab:tracker_hparams</td><td class="num">307–337</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="src-list">
+    <p>• 论文全文：<a href="https://arxiv.org/abs/2611.06908" target="_blank" rel="noopener">https://arxiv.org/abs/2611.06908</a></p>
+    <p>• LaTeX 源码（本地）：<code>Source.tar.gz → main.tex / appendix.tex / preamble.tex</code></p>
+    <p>• 项目主页：<a href="https://apple-aiml-research.github.io/ml-halo/" target="_blank" rel="noopener">https://apple-aiml-research.github.io/ml-halo/</a></p>
+  </div>
+</section>
+
+<div class="part-banner" id="part3">
+<span class="part-no">PART 3 / 4</span>
+<span class="part-title">运动生成器精读</span>
+<span class="part-sub">Qwen3.5-2B + DiT 流匹配、异步生成与前缀条件、冻结 vs 微调 VLM</span>
+</div>
+
+
+<section id="d3-overview">
+  <h2><span class="n">1</span>生成器总览</h2>
+  <p class="sec-desc">中层：把「当前子任务 + 第一视角 RGB」变成「5 秒全身运动规划」。</p>
+  <ul>
+    <li><strong>频率</strong>：约 3 Hz（机载推理 ~152 ms），滚动时域——向前规划 5 秒、每 ~0.33 s 重规划，只执行轨迹前段。</li>
+    <li><strong>输入</strong>：第一视角 RGB 图 <var>I<sub>t</sub></var> + 语言指令 <var>ℓ</var>（由编排器下发的单个子任务文本）。</li>
+    <li><strong>输出</strong>：运动规划 <var>q̂</var><sub>t+1:t+H</sub> ∈ ℝ<sup>H×36</sup>，<var>H</var>=150 帧（5 s @ 30 Hz）。</li>
+    <li><strong>角色</strong>：解决「语义半区」（理解指令、知道去哪/做什么），物理落地交给 50 Hz 跟踪器。</li>
+  </ul>
+</section>
+
+<section id="d3-io">
+  <h2><span class="n">2</span>输入输出与坐标系</h2>
+  <p>每帧 <var>q̂</var><sub>τ</sub> = [ <var>θ̂</var><sub>τ</sub> ; Δ<var>p̂</var><sub>τ</sub> ; Δ<var>r̂</var><sub>τ</sub> ]，共 36 维：</p>
+  <ul>
+    <li><strong>29</strong> 维关节角 <var>θ̂</var><sub>τ</sub>（Unitree G1 的 29 个自由度）；</li>
+    <li><strong>3</strong> 维骨盆平移 Δ<var>p̂</var><sub>τ</sub> + <strong>4</strong> 维骨盆四元数 Δ<var>r̂</var><sub>τ</sub>（<strong>相对 t 时刻骨盆系</strong>表达）。</li>
+  </ul>
+  <div class="callout b"><div class="t">为什么用相对骨盆系</div>平移与四元数都相对「t 时刻的骨盆坐标系」表达，因此输出<strong>对全局摆放位置不变</strong>——同一段运动无论在房间哪个位置生成，规划都一致。</div>
+</section>
+
+<section id="d3-arch">
+  <h2><span class="n">3</span>非对称编码器-解码器架构</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>部件</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>编码器</strong></td><td><strong>冻结的 Qwen3.5-2B VLM</strong>，把 RGB 图 + 语言指令映射为联合特征嵌入。冻结原因：预训练 VLM 已有海量规模的「视觉-语义」对齐（如"sit on the chair"），只需一次前向、无需为 20 亿参数存优化器状态。</td></tr>
+        <tr><td><strong>解码器</strong></td><td><strong>从零训练的 DiT</strong>（8 块、宽 512、8 头），输入 VLM 特征嵌入，用流匹配生成密集全身运动规划；推理 15 步 Euler。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="d3-token">
+  <h2><span class="n">4</span>Token 化细节</h2>
+  <ul>
+    <li>224×224 图像 + 语言指令<strong>拼在同一个 prompt</strong> 里喂给 Qwen，取<strong>最后一层</strong>隐藏状态：全部 <strong>64 个图像 token</strong> + <strong>全部文本 token</strong>（≤96）。</li>
+    <li>图像 token、文本 token 各自过一个小投影（<strong>Linear → LayerNorm → GELU</strong>），把 Qwen 宽度 <strong>2048 → 解码器宽度 512</strong>；拼接后加<strong>可学习位置嵌入</strong>，得到解码器要 attend 的 conditioning 序列 <var>c</var>。</li>
+    <li>运动侧：每帧 36 维 → 一个 token（线性映射到 512），再用<strong>正弦嵌入</strong>编码帧索引。</li>
+  </ul>
+</section>
+
+<section id="d3-dit">
+  <h2><span class="n">5</span>DiT 解码器结构</h2>
+  <ul>
+    <li>8 个 block，每个含：<strong>帧 token 间自注意力</strong> + <strong>对 conditioning 序列的交叉注意力</strong> + 前馈层。</li>
+    <li>流时间 <var>s</var>（表示「计划还剩多噪」）通过<strong>自适应 LayerNorm</strong> 进入每个 block，对每个 token 做 scale/shift。</li>
+    <li>末层线性层把每个 token 映射回 36 维——预测的是「把噪声计划推向干净计划」的<strong>速度场</strong>；该层<strong>零初始化</strong>，训练从「处处预测零速度」开始。</li>
+    <li>只有「投影层 + 解码器」被训练，共 <strong>49.3M</strong> 参数。</li>
+  </ul>
+  <div class="callout g"><div class="t">零初始化末层的意义</div>保证训练起步时模型等价于恒等（不引入随机偏差），流匹配从稳定初值开始收敛。</div>
+</section>
+
+<section id="d3-flow">
+  <h2><span class="n">6</span>流匹配训练</h2>
+  <p class="sec-desc">归一化：关节角 + 骨盆平移逐维标准化到零均值单位方差；四元数<strong>不动</strong>。</p>
+  <div class="eq"><span class="tag">Eq.1 流匹配混噪（appendix.tex:247）</span>
+    <var>x</var><sub>s</sub> = <var>s</var>·<var>x</var><sub>1</sub> + (1−<var>s</var>)·<var>x</var><sub>0</sub> ，&nbsp;<var>s</var> ~ Beta(1.5, 1)
+  </div>
+  <p><var>x</var><sub>1</sub> 为归一化干净计划，<var>x</var><sub>0</sub> 为高斯噪声；<var>s</var>=0 是纯噪声、<var>s</var>=1 是干净计划。解码器 <var>v</var><sub>φ</sub> 学习预测「把两者联系起来」的速度 <var>x</var><sub>1</sub>−<var>x</var><sub>0</sub>。</p>
+  <div class="eq"><span class="tag">Eq.2 训练损失（appendix.tex:261，含前缀条件）</span>
+    <var>L</var>(<var>φ</var>) = <var>E</var>[ (1 / (<var>D</var>·(<var>H</var>−<var>P</var>))) · Σ<sub>τ=P+1..H</sub> ‖ <var>v</var><sub>φ</sub>(<var>x̃</var><sub>s</sub>, <var>s̃</var>, <var>c</var>)<sub>τ</sub> − (<var>x</var><sub>1</sub>−<var>x</var><sub>0</sub>)<sub>τ</sub> ‖² ]
+  </div>
+  <p>训练量：<strong>50 epoch × 31.0M 样本 × 64 张 B200</strong>。</p>
+</section>
+
+<section id="d3-async">
+  <h2><span class="n">7</span>异步生成 + 训练时前缀条件（核心创新）</h2>
+  <p class="sec-desc">同步调度会在推理前向期间「无控制信号」，只能冻结姿态——既不顺滑也不安全。异步调度消除卡顿，但引入衔接一致性要求。</p>
+  <h3>问题：相邻规划的接缝</h3>
+  <p>当前计划覆盖 <code>[T, T+H)</code>，下一计划在 <code>T+d</code>（0&lt;d&lt;H）就绪。新轨迹必须<strong>平滑接上机器人在 T+d 时刻恰好到达的状态</strong>，否则换档处运动学抖动。</p>
+  <h3>对比：推理时 RTC vs 训练时条件</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>方案</th><th>机制</th><th>问题</th></tr></thead>
+      <tbody>
+        <tr><td>推理时 RTC</td><td>用重叠帧作 inpainting 目标、走 guidance 梯度闭合接缝</td><td>① 连续性<strong>无数学保证</strong>；② 每步去噪都要算梯度，<strong>额外延迟</strong>重。</td></tr>
+        <tr class="hl"><td><strong>训练时前缀条件（HALO）</strong></td><td>已承诺执行的 <code>P=15</code> 帧（0.5 s）作为<strong>干净、无噪 token</strong> 直接喂入，模型只去噪剩余 <code>H−P=135</code> 帧（4.5 s）</td><td>让连续性成为<strong>网络的固有性质</strong>，无需推理时补丁</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>推理流程（论文原文）</h3>
+  <ol>
+    <li>新计划的前 <var>P</var> 帧（前缀）从「当前正在执行的计划」的接下来 <var>P</var> 帧<strong>复制</strong>而来。</li>
+    <li>其余 <var>H−P</var> 帧从噪声开始。</li>
+    <li>从 <var>s</var>=0 到 <var>s</var>=1 做 <strong>15 步 Euler</strong>；<strong>每一步之后都把前 <var>P</var> 帧用前缀覆盖回去</strong>，确保新计划从当前计划延续处精确开始。</li>
+  </ol>
+  <div class="callout a"><div class="t">消融证据</div>去掉 RTC 成功率跌到 24%；推理时 RTC 也只有 66%；训练时前缀条件达到 84%——<strong>−60 / −18 个百分点</strong>的差距说明这是生成器里最关键的工程选择之一。</div>
+</section>
+
+<section id="d3-hparams">
+  <h2><span class="n">8</span>配置表（Table V）</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>组</th><th>参数</th><th>值</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4">编码器</td><td>backbone</td><td class="num">Qwen3.5-2B（冻结）</td></tr>
+        <tr><td>图像分辨率</td><td class="num">224×224</td></tr>
+        <tr><td>特征层</td><td class="num">last（最后一层）</td></tr>
+        <tr><td>conditioning token</td><td class="num">64 图像 + 全部文本（≤96）</td></tr>
+        <tr><td rowspan="6">解码器</td><td>架构</td><td class="num">DiT</td></tr>
+        <tr><td>blocks / width / heads</td><td class="num">8 / 512 / 8</td></tr>
+        <tr><td>FFN 宽</td><td class="num">2048</td></tr>
+        <tr><td>dropout</td><td class="num">0.1</td></tr>
+        <tr><td>conditioning</td><td class="num">交叉注意力</td></tr>
+        <tr><td>可训练参数</td><td class="num">49.3M</td></tr>
+        <tr><td rowspan="4">计划</td><td>horizon H</td><td class="num">150 帧（5 s）</td></tr>
+        <tr><td>prefix P</td><td class="num">15 帧（0.5 s）</td></tr>
+        <tr><td>帧维度</td><td class="num">36（29+3+4）</td></tr>
+        <tr><td>采样器</td><td class="num">Euler，15 步</td></tr>
+        <tr><td rowspan="8">训练</td><td>优化器</td><td class="num">AdamW，β=(0.9,0.999)</td></tr>
+        <tr><td>学习率</td><td class="num">1e−3，cosine 降到 1e−5</td></tr>
+        <tr><td>weight decay</td><td class="num">0.01</td></tr>
+        <tr><td>梯度裁剪</td><td class="num">1.0</td></tr>
+        <tr><td>batch size</td><td class="num">5,120（80×64 GPU）</td></tr>
+        <tr><td>epochs</td><td class="num">50</td></tr>
+        <tr><td>流时间分布</td><td class="num">Beta(1.5, 1)</td></tr>
+        <tr><td>精度</td><td class="num">FP32</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="d3-vlm">
+  <h2><span class="n">9</span>冻结 vs 微调 VLM（Discussion -G1）</h2>
+  <p class="sec-desc">作者额外试了微调编码器（VLM lr=1e−5、解码器 lr=1e−3），未系统研究，但记录了三点真机观察。</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>维度</th><th>冻结</th><th>微调</th><th>补救</th></tr></thead>
+      <tbody>
+        <tr><td><strong>响应速度</strong></td><td>对「人在哪」只有语义认知，39° 与 40° 方位的人特征几乎相同，小位移难响应</td><td>反应更快、动作更顺，能保留精细空间细节</td><td>微调可保留细粒度方位</td></tr>
+        <tr><td><strong>泛化</strong></td><td>VLM 已懂"person"一般概念，能跟多种真人</td><td>只认训练里那一种人体模型</td><td>用 Hunyuan3D 生成多人体模型重渲染</td></tr>
+        <tr><td><strong>指令遵循</strong></td><td>正常</td><td>学"看图抄捷径"（图里有椅子就坐，无视指令）</td><td><strong>30% 样本把图替换成黑帧</strong>，逼模型只能读指令</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout g"><div class="t">读法</div>冻结 VLM 用「丢了精细空间定位」换「强泛化 + 低成本」；微调能补空间细节但要额外对抗「遗忘指令」和「过拟合单一外观」，是论文默认选择冻结的原因。</div>
+</section>
+
+<section id="d3-why">
+  <h2><span class="n">10</span>为什么必须是流匹配 DiT（而非回归）</h2>
+  <ul>
+    <li>同 backbone 换成<strong>回归解码器</strong>，成功率从 84% 跌到 <strong>19%</strong>（−65）。</li>
+    <li>原因：回归模型<strong>易过拟合</strong>，分布外时只保留粗糙的根轨迹、丢失关节细节，导致脚滑；且 RTC 不适用于非扩散模型，异步生成下直接失去连续性。</li>
+    <li>流匹配 + 15 步 Euler 兼顾了「扩散式生成质量」与「机载推理实时性」（~152 ms）。</li>
+  </ul>
+</section>
+
+<section id="d3-ref">
+  <h2><span class="n">11</span>公式出处索引</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>内容</th><th>出处</th></tr></thead>
+      <tbody>
+        <tr><td>生成器输入输出定义 <code>q̂_τ=[θ̂;Δp̂;Δr̂]</code></td><td class="num">main.tex:133–136</td></tr>
+        <tr><td>异步生成 + 前缀 P=15</td><td class="num">main.tex:141–143</td></tr>
+        <tr><td>网络架构 / Token 化 / 零初始化</td><td class="num">appendix.tex:179–198</td></tr>
+        <tr><td>Eq.1 流匹配混噪</td><td class="num">appendix.tex:247</td></tr>
+        <tr><td>Eq.2 训练损失</td><td class="num">appendix.tex:261</td></tr>
+        <tr><td>推理流程（前缀复制 + Euler + 覆盖）</td><td class="num">appendix.tex:267–271</td></tr>
+        <tr><td>Table V 配置</td><td class="num">appendix.tex:200–238</td></tr>
+        <tr><td>冻结 vs 微调 VLM</td><td class="num">appendix.tex:744–771</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="src-list">
+    <p>• 论文全文：<a href="https://arxiv.org/abs/2611.06908" target="_blank" rel="noopener">https://arxiv.org/abs/2611.06908</a></p>
+    <p>• LaTeX 源码（本地）：<code>Source.tar.gz → main.tex / appendix.tex</code></p>
+    <p>• 项目主页：<a href="https://apple-aiml-research.github.io/ml-halo/" target="_blank" rel="noopener">https://apple-aiml-research.github.io/ml-halo/</a></p>
+  </div>
+</section>
+
+<div class="part-banner" id="part4">
+<span class="part-no">PART 4 / 4</span>
+<span class="part-title">伪代码与可运行 Demo</span>
+<span class="part-sub">公式对齐的 PyTorch 骨架 + 已跑通的合成数据 demo</span>
+</div>
+<section id="d4-code">
+<h2><span class="n">4</span>伪代码与可运行 Demo</h2>
+<p class="sec-desc">两份代码均为教学示意，非 Apple 官方实现；公式编号对齐论文 LaTeX 源码。</p>
+<div class="callout b"><div class="t">运行方式（项目自带 venv，CPU 即可）</div>
+<code>.venv-demo\Scripts\python.exe halo_minimal_demo.py --steps 1200 --batch 64</code><br>
+验证点：流匹配损失下降 / 按条件重建计划 / 异步前缀零偏差衔接。实测：损失 1.93→0.26，重建 MSE 1.82→1.02（−44%），前缀偏差 0.00e+00。</div>
+<h3 id="d4-pseudocode" style="margin:20px 0 6px">halo_training_pseudocode.py<span style="font-weight:400;color:#5b6675;font-size:13px">　公式对齐的 PyTorch 骨架（示意）</span></h3><pre class="codepage"><code># -*- coding: utf-8 -*-
+&quot;&quot;&quot;
+HALO (arXiv:2611.06908) 训练/推理 PyTorch 伪代码骨架
+======================================================
+
+【重要声明】
+    本文件是「基于论文公式转写的示意图骨架」，**不是** Apple 官方实现，
+    也未包含可训练的数据加载、VLM 权重、Isaac Lab 环境等。所有公式编号
+    对齐论文 LaTeX 源码（main.tex / appendix.tex）。仅用于快速理解各模块的
+    数学结构与调用关系，不能直接跑通。
+
+覆盖内容：
+    1. 运动生成器   —— 冻结 VLM 编码器 + DiT 解码器 + 流匹配（Eq.1 / Eq.2）
+                       异步生成 / 训练时前缀条件（prefix P=15）
+    2. 运动跟踪器   —— 网络结构（1D CNN + 2D depth CNN + SimBa residual MLP）
+    3. 奖励函数     —— Table VII 的 15 项（重点写运动/物体/安全项）
+    4. sim-to-real  —— PD 增益解析推导 + 动作缩放（Eq.5）
+    5. 三阶段训练   —— Phase1 特权 PPO 专家 / Phase2 蒸馏（Eq.3）/
+                       Phase3 多 critic PPO + 优势归一化（Eq.4）
+
+依赖：torch（&gt;= 2.x 即可，仅用 nn / distributions / functional）。
+&quot;&quot;&quot;
+
+import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torch.distributions import Beta
+
+# ----------------------------------------------------------------------
+# 共享常量（对齐论文）
+# ----------------------------------------------------------------------
+H      = 150        # 规划 horizon：150 帧 = 5 s @ 30 Hz
+P      = 15         # 前缀：15 帧 = 0.5 s（已承诺执行，保持干净）
+D      = 36         # 每帧维度：29 关节角 + 3 平移 + 4 四元数
+VLM_W  = 2048       # Qwen3.5-2B 隐藏宽度
+DEC_W  = 512        # 解码器宽度
+N_BLOCK = 8         # DiT block 数
+N_HEAD = 8          # 注意力头数
+FFN_W  = 2048       # 前馈宽度
+N_JOINT = 29        # 关节自由度（Unitree G1）
+TOTAL_LINKS = 14    # 被跟踪的链路数（骨盆+躯干+左右 6 关节各 2）
+
+
+# ======================================================================
+# 1. 运动生成器：冻结 VLM 编码器 + DiT 流匹配解码器
+# ======================================================================
+
+class FrozenVLMEncoder(nn.Module):
+    &quot;&quot;&quot;占位：冻结的 Qwen3.5-2B（论文：图像 224x224 + 指令同 prompt，取最后一层）。
+       输出 conditioning 序列 c ∈ R^{B x L_c x DEC_W}，其中 L_c = 64 图像 token + 文本 token(&lt;=96)。
+       真实实现需接 VLM 推理引擎（论文机载用 MLX），这里仅为形状示意。&quot;&quot;&quot;
+    def __init__(self, d_vlm=VLM_W, d_out=DEC_W):
+        super().__init__()
+        # 图像 token / 文本 token 各自的投影：Linear -&gt; LayerNorm -&gt; GELU
+        self.img_proj = nn.Sequential(nn.Linear(d_vlm, d_out), nn.LayerNorm(d_out), nn.GELU())
+        self.txt_proj = nn.Sequential(nn.Linear(d_vlm, d_out), nn.LayerNorm(d_out), nn.GELU())
+        self.pos_emb = nn.Parameter(torch.randn(1, 160, d_out) * 0.02)  # 可学习位置嵌入
+
+    def forward(self, img_tokens, txt_tokens):
+        # img_tokens: (B, 64, VLM_W), txt_tokens: (B, &lt;=96, VLM_W)
+        c = torch.cat([self.img_proj(img_tokens), self.txt_proj(txt_tokens)], dim=1)
+        c = c + self.pos_emb[:, : c.size(1)]
+        return c  # (B, L_c, DEC_W)
+
+
+class AdaptiveLayerNorm(nn.Module):
+    &quot;&quot;&quot;流时间 s 通过自适应 LayerNorm 进入每个 block：对 token 做 scale/shift。&quot;&quot;&quot;
+    def __init__(self, dim):
+        super().__init__()
+        self.norm = nn.LayerNorm(dim, elementwise_affine=False)
+        self.scale = nn.Linear(1, dim)
+        self.shift = nn.Linear(1, dim)
+
+    def forward(self, x, s):
+        # x: (..., dim), s: (..., 1) 流时间
+        return self.norm(x) * (1 + self.scale(s)) + self.shift(s)
+
+
+class DiTBlock(nn.Module):
+    &quot;&quot;&quot;论文 DiT block：帧 token 自注意力 + 对 conditioning 的交叉注意力 + 前馈。&quot;&quot;&quot;
+    def __init__(self, dim=DEC_W, heads=N_HEAD, ffn=FFN_W):
+        super().__init__()
+        self.norm1 = nn.LayerNorm(dim)
+        self.self_attn = nn.MultiheadAttention(dim, heads, batch_first=True)
+        self.norm2 = nn.LayerNorm(dim)
+        self.cross_attn = nn.MultiheadAttention(dim, heads, batch_first=True)
+        self.norm3 = nn.LayerNorm(dim)
+        self.ff = nn.Sequential(nn.Linear(dim, ffn), nn.GELU(), nn.Linear(ffn, dim))
+        self.adaln = AdaptiveLayerNorm(dim)
+
+    def forward(self, x, c, s):
+        x = x + self.self_attn(self.norm1(x), self.norm1(x), self.norm1(x))[0]
+        x = x + self.cross_attn(self.norm2(x), c, c)[0]
+        x = x + self.ff(self.adaln(self.norm3(x), s))
+        return x
+
+
+class DiTDecoder(nn.Module):
+    &quot;&quot;&quot;从噪声/前缀帧计划，迭代去噪出干净运动计划。末层零初始化。&quot;&quot;&quot;
+    def __init__(self, dim=DEC_W):
+        super().__init__()
+        self.in_proj = nn.Linear(D, dim)                       # 36 -&gt; 512
+        self.frame_pe = nn.Parameter(torch.randn(1, H, dim) * 0.02)  # 帧索引正弦/可学习嵌入
+        self.blocks = nn.ModuleList([DiTBlock(dim) for _ in range(N_BLOCK)])
+        self.out_proj = nn.Linear(dim, D)                      # 预测速度场
+        nn.init.zeros_(self.out_proj.weight)                   # 关键：零初始化
+        nn.init.zeros_(self.out_proj.bias)
+
+    def forward(self, x, c, s):
+        # x: (B, H, D) 当前噪声/前缀计划；c: (B, L_c, dim)；s: (B, H, 1) 每帧流时间
+        h = self.in_proj(x) + self.frame_pe
+        for blk in self.blocks:
+            h = blk(h, c, s)
+        return self.out_proj(h)                                # (B, H, D) 速度 v
+
+
+def flow_matching_loss(v_phi, x1, c, beta=(1.5, 1.0)):
+    &quot;&quot;&quot;Eq.1 + Eq.2：流匹配训练损失（含训练时前缀条件）。
+
+    x1: (B, H, D) 干净归一化计划；c: conditioning 序列。
+    前 P 帧保持干净（tilde_x[:P]=x1[:P]，tilde_s[:P]=1），只对剩余 H-P 帧算损失。
+    &quot;&quot;&quot;
+    Bsz = x1.shape[0]
+    s = Beta(*beta).sample((Bsz,)).to(x1.device)              # s ~ Beta(1.5, 1)
+    x0 = torch.randn_like(x1)                                  # 高斯噪声
+    xs = s[:, None, None] * x1 + (1 - s[:, None, None]) * x0   # Eq.1 混噪
+
+    # —— 前缀条件：前 P 帧不噪、流时间置 1 ——
+    xs[:, :P] = x1[:, :P]
+    s_tilde = s[:, None, None].expand(Bsz, H, 1)
+    s_tilde[:, :P] = 1.0
+
+    v = v_phi(xs, c, s_tilde)                                  # (B, H, D) 预测速度
+    target = x1 - x0
+    # Eq.2：归一化 1/(D*(H-P))，只算 P+1..H 帧
+    loss = ((v[:, P:] - target[:, P:]) ** 2).sum() / (D * (H - P) * Bsz)
+    return loss
+
+
+def sample_plan(v_phi, c, prefix, n_steps=15):
+    &quot;&quot;&quot;推理采样：15 步 Euler，s 从 0 -&gt; 1；每步后把前 P 帧覆盖回前缀。&quot;&quot;&quot;
+    Bsz = c.shape[0]
+    x = torch.randn(Bsz, H, D, device=c.device)                # 其余帧从噪声开始
+    x[:, :P] = prefix                                          # 前缀复制自当前执行计划
+    dt = 1.0 / n_steps
+    for i in range(n_steps):
+        s = i * dt
+        s_t = torch.full((Bsz, H, 1), s, device=c.device)
+        s_t[:, :P] = 1.0
+        x = x + dt * v_phi(x, c, s_t)                          # Euler 步
+        x[:, :P] = prefix                                      # 每步覆盖前缀
+    return x
+
+
+# ======================================================================
+# 2. 运动跟踪器网络（50 Hz）
+# ======================================================================
+
+class MotionTracker(nn.Module):
+    &quot;&quot;&quot;论文 Fig.6 / Table VI：1D 时间 CNN(历史) + 2D 深度 CNN + SimBa 残差 MLP -&gt; 29 关节目标位置。&quot;&quot;&quot;
+    def __init__(self, hist_dim=64, depth_shape=(48, 84)):
+        super().__init__()
+        # 1D 时间 CNN 编码「30 步历史 + 未来 30 帧规划」；channels [32,64,128]
+        self.hist_cnn = nn.Sequential(
+            nn.Conv1d(hist_dim, 32, 3, padding=1), nn.ReLU(),
+            nn.Conv1d(32, 64, 3, padding=1), nn.ReLU(),
+            nn.Conv1d(64, 128, 3, padding=1), nn.ReLU(),
+            nn.AdaptiveAvgPool1d(1),
+        )
+        # 2D 深度 CNN 编码 48x84 深度图；channels [16,32,64,128]（stride-2）
+        self.depth_cnn = nn.Sequential(
+            nn.Conv2d(1, 16, 3, stride=2, padding=1), nn.ReLU(),
+            nn.Conv2d(16, 32, 3, stride=2, padding=1), nn.ReLU(),
+            nn.Conv2d(32, 64, 3, stride=2, padding=1), nn.ReLU(),
+            nn.Conv2d(64, 128, 3, stride=2, padding=1), nn.ReLU(),
+            nn.AdaptiveAvgPool2d(1),
+        )
+        # SimBa 残差 MLP（pre-LayerNorm + GELU 前馈块），论文 2x512
+        self.mlp = SimBaMLP(in_dim=128 + 128 + 64, width=512, depth=2, out_dim=N_JOINT)
+
+    def forward(self, hist, depth, state):
+        f_hist = self.hist_cnn(hist).flatten(1)                # (B,128)
+        f_dep = self.depth_cnn(depth).flatten(1)               # (B,128)
+        h = torch.cat([f_hist, f_dep, state], dim=1)           # 拼接当前状态+5帧 lookahead
+        return self.mlp(h)                                     # (B,29) 目标关节位置
+
+
+class SimBaMLP(nn.Module):
+    &quot;&quot;&quot;SimBa 残差 MLP：pre-LayerNorm 前馈块（GELU）+ 残差。&quot;&quot;&quot;
+    def __init__(self, in_dim, width, depth, out_dim):
+        super().__init__()
+        self.in_proj = nn.Linear(in_dim, width)
+        self.blocks = nn.ModuleList([
+            nn.Sequential(nn.LayerNorm(width), nn.Linear(width, width * 4),
+                          nn.GELU(), nn.Linear(width * 4, width)) for _ in range(depth)
+        ])
+        self.norm = nn.LayerNorm(width)
+        self.out = nn.Linear(width, out_dim)
+
+    def forward(self, x):
+        x = self.in_proj(x)
+        for blk in self.blocks:
+            x = x + blk(x)                                     # 残差
+        return self.out(self.norm(x))
+
+
+# ======================================================================
+# 3. 奖励函数（Table VII，Phase1 / Phase3 使用）
+# ======================================================================
+
+def hand_proximity_gate(p_hand, p_obj):
+    &quot;&quot;&quot;g_hand = exp(-(d_hand/0.3)^2)，d_hand = min 过双腕到物体的距离。&quot;&quot;&quot;
+    d_hand = torch.norm(p_hand - p_obj, dim=-1).min(dim=1)[0]
+    return torch.exp(-(d_hand / 0.3) ** 2)
+
+
+def reward_motion_tracking(e_p, e_R, e_v, e_w, B=TOTAL_LINKS):
+    &quot;&quot;&quot;六项运动跟踪（高斯核），权重均为 1.0。误差定义见 Eq. 表头。
+       e_p/e_R/e_v/e_w: 各链路误差张量；pelvis 项用全局、链路项用相对误差 ẽ。&quot;&quot;&quot;
+    r_pelvis_p = torch.exp(-(e_p[:, 0] ** 2).sum(-1) / 0.3 ** 2)
+    r_pelvis_R = torch.exp(-(e_R[:, 0] ** 2).sum(-1) / 0.4 ** 2)
+    r_link_p = torch.exp(-(e_p ** 2).sum(-1).mean(1) / 0.3 ** 2)
+    r_link_R = torch.exp(-(e_R ** 2).sum(-1).mean(1) / 0.4 ** 2)
+    r_link_v = torch.exp(-(e_v ** 2).sum(-1).mean(1) / 0.5 ** 2)
+    r_link_w = torch.exp(-(e_w ** 2).sum(-1).mean(1) / 1.5 ** 2)
+    return r_pelvis_p + r_pelvis_R + r_link_p + r_link_R + r_link_v + r_link_w
+
+
+def reward_object(g_hand, e_p_obj, e_R_obj, z_ref, z_obj, w_p=1.0, w_R=1.0, w_drop=-1.0):
+    &quot;&quot;&quot;三项物体交互，由 g_hand 门控。&quot;&quot;&quot;
+    r_pos = g_hand * torch.exp(-(e_p_obj ** 2).sum(-1) / 0.3 ** 2)
+    r_ori = g_hand * torch.exp(-(e_R_obj ** 2).sum(-1) / 0.4 ** 2)
+    r_drop = g_hand * torch.clamp(z_ref - z_obj - 0.15, min=0.0)
+    return w_p * r_pos + w_R * r_ori + w_drop * r_drop
+
+
+def reward_regularization(a_t, a_prev, q, q_min, q_max, tau, qdot, contact_force,
+                          v_foot_xy, stance_mask, knees_idx):
+    &quot;&quot;&quot;正则/安全项（Table VII 后六项）。&quot;&quot;&quot;
+    r_action = -0.05 * ((a_t - a_prev) ** 2).sum(-1)                       # 动作速率
+    r_limits = -100.0 * (F.relu(q - q_max) + F.relu(q_min - q)).sum(-1)    # 关节限位
+    r_contact = -0.1 * (contact_force &gt; 1.0).float().sum(-1)               # 非预期接触(&gt;1N)
+    # 膝盖制动功率：max(0, -tau*qdot - 150)^2 / 500^2
+    knee_power = torch.clamp(-tau[:, knees_idx] * qdot[:, knees_idx] - 150.0, min=0.0)
+    r_knee = -10.0 * (knee_power ** 2 / 500.0 ** 2).sum(-1)
+    r_slip = -0.2 * (torch.norm(v_foot_xy, dim=-1) * stance_mask).sum(-1)  # 站立脚滑动
+    return r_action + r_limits + r_contact + r_knee + r_slip
+
+
+# ======================================================================
+# 4. sim-to-real：PD 增益解析推导（Eq.5）+ 动作缩放
+# ======================================================================
+
+def pd_gains(I, tau_max=None, omega_n=2 * math.pi * 10, zeta=2.0):
+    &quot;&quot;&quot;Eq.5：由转子惯量 I 推导刚度/阻尼/动作尺度。
+       k_p = I*omega_n^2 ; k_d = 2*zeta*I*omega_n ; alpha = 0.25*tau_max/k_p
+       omega_n=10Hz, zeta=2.0（保证全关节统一自然频率与阻尼比）。&quot;&quot;&quot;
+    k_p = I * omega_n ** 2
+    k_d = 2 * zeta * I * omega_n
+    alpha = (0.25 * tau_max / k_p) if tau_max is not None else None
+    return k_p, k_d, alpha
+
+
+def apply_action(q0, a_t, alpha):
+    &quot;&quot;&quot;q_tar = q0 + alpha ⊙ a_t（动作按扭矩限幅缩放，输出目标位置）。&quot;&quot;&quot;
+    return q0 + alpha * a_t
+
+
+# ======================================================================
+# 5. 三阶段训练（骨架）
+# ======================================================================
+
+def phase2_distill_loss(student_mu, teacher_mu):
+    &quot;&quot;&quot;Eq.3：蒸馏损失 = || 学生均值动作 - 被路由专家的均值动作 ||^2 的期望。
+       论文中每个仿真实例按技能 k(i) 路由到对应专家，避免动作平均。&quot;&quot;&quot;
+    return ((student_mu - teacher_mu) ** 2).mean()
+
+
+def normalize_advantage(adv, skill_ids, eps=1e-8):
+    &quot;&quot;&quot;Eq.4：多 critic 优势归一化，按技能族各自标准化。
+       A_hat_{i,t} = (A_{i,t} - mu_k(i)) / (sigma_k(i) + eps)&quot;&quot;&quot;
+    out = adv.clone()
+    for k in skill_ids.unique():
+        m = adv[skill_ids == k]
+        out[skill_ids == k] = (m - m.mean()) / (m.std() + eps)
+    return out
+
+
+def phase1_ppo_expert(envs, expert, critic, opt, n_iter=50_000):
+    &quot;&quot;&quot;示意：Phase1 每个技能族单独训一个特权 PPO 专家（观测特权状态+高度图）。
+       真实实现依赖 Isaac Lab 环境与 PPO rollout，此处只保留结构。&quot;&quot;&quot;
+    for _ in range(n_iter):
+        # 1) 采样 24 步 rollout（privileged obs -&gt; action）
+        # 2) 计算 GAE 优势（gamma=0.99, lambda=0.95）
+        # 3) 5 epoch / 8 mini-batch，clip=0.2, entropy=0.008 更新
+        raise NotImplementedError(&quot;示意：替换为 Isaac Lab PPO 实现&quot;)
+
+
+def phase3_multicritic_ppo(actor, critics, envs, n_iter=50_000):
+    &quot;&quot;&quot;示意：Phase3 多 critic PPO。共享 actor；每技能族一个独立 critic，
+       从 Phase1 初始化；优势按技能族归一化（Eq.4）后再更新共享 actor。&quot;&quot;&quot;
+    for _ in range(n_iter):
+        # 1) 采样 rollout，记录 skill_ids
+        # 2) 各 critic 独立估计 value -&gt; 计算优势 A
+        # 3) A_hat = normalize_advantage(A, skill_ids)   # Eq.4
+        # 4) 用归一化优势更新共享 actor（clip=0.2, entropy=0.001）
+        raise NotImplementedError(&quot;示意：替换为 Isaac Lab multi-critic PPO 实现&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;这是 HALO 论文的 PyTorch 伪代码骨架（示意、非官方实现），仅供理解公式结构，不能直接训练。&quot;)
+    # 演示 Eq.5：转子惯量 0.01 kg·m^2，扭矩限幅 20 N·m
+    kp, kd, alpha = pd_gains(I=0.01, tau_max=20.0)
+    print(f&quot;PD gains -&gt; k_p={kp:.2f}, k_d={kd:.4f}, alpha={alpha:.4f}&quot;)
+</code></pre><h3 id="d4-demo" style="margin:20px 0 6px">halo_minimal_demo.py<span style="font-weight:400;color:#5b6675;font-size:13px">　最小可运行 Demo（合成数据，已跑通）</span></h3><pre class="codepage"><code># -*- coding: utf-8 -*-
+&quot;&quot;&quot;
+HALO (arXiv:2611.06908) 最小可运行 Demo —— 合成数据训练流匹配运动生成器
+=====================================================================
+
+【声明】本文件是基于论文公式转写的**教学示意实现**，不是 Apple 官方代码。
+    与论文的差别（为了在 CPU 上几分钟内跑通）：
+      * 冻结 VLM 编码器 → 用「确定性随机投影」模拟 (skill, phase) 的语义嵌入；
+      * 真实语料（300h / 162,698 episodes）→ 程序化合成平滑运动计划；
+      * 解码器默认缩小（width=128, blocks=2）；--paper 可切换论文尺寸(512/8)；
+      * 只训练生成器（Eq.1 / Eq.2 + 前缀条件 + 15 步 Euler 采样）；
+        跟踪器奖励 / PD 增益 / 蒸馏损失 / 优势归一化以函数调用演示数值。
+
+运行方式（项目自带 venv）：
+    .venv-demo\\Scripts\\python.exe halo_minimal_demo.py
+    # 推荐（效果更明显，CPU 约 3-5 分钟）：
+    .venv-demo\\Scripts\\python.exe halo_minimal_demo.py --steps 1200 --batch 64
+可选参数：
+    --steps 300 --batch 32 --width 128 --blocks 2 --device cpu
+    --paper        # 使用论文解码器尺寸（CPU 上会明显变慢）
+
+本机实测（torch 2.15.0+cpu, --steps 1200 --batch 64）：
+    flow-matching loss  1.93 → 0.26
+    采样重建 MSE        1.8246 → 1.0214（−44%）
+    异步前缀衔接偏差    0.00e+00（逐元素一致）
+
+验证点（运行结束会打印）：
+    1) 流匹配损失显著下降；
+    2) 训练后模型能按 conditioning 重建对应技能的干净计划（MSE 大幅低于训练前）；
+    3) 异步生成：新计划前 P=15 帧与旧计划延续段逐元素一致（无缝衔接保证）。
+&quot;&quot;&quot;
+
+import argparse
+import math
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torch.distributions import Beta
+
+# ------------------------- 论文常量 -------------------------
+H, P, D = 150, 15, 36          # 5s@30Hz；前缀0.5s；29关节+3平移+4四元数
+N_JOINT = 29
+VLM_W, DEC_W = 2048, 512       # 论文编码器/解码器宽度（demo 可缩小）
+
+
+# =====================================================================
+# 合成语料：模拟「冻结 VLM 嵌入 + 干净运动计划」配对
+# =====================================================================
+class SyntheticCorpus:
+    &quot;&quot;&quot;K 个技能，每条 episode 由 (skill, phase) 决定。
+    conditioning 序列 c 模拟 VLM 特征：对 (skill one-hot, sin/cos phase) 做
+    固定种子的随机投影（等价于一个冻结编码器的确定性嵌入）。
+    干净计划 x1：关节角 = 幅值*sin(2π f t + φ_j)，骨盆平移平滑前进，
+    四元数绕 z 轴小角度偏航（随技能变化步频/幅值/前进速度）。&quot;&quot;&quot;
+
+    def __init__(self, n_skills=4, d_cond=DEC_W, n_tokens=16, seed=0):
+        self.K, self.d_cond, self.L = n_skills, d_cond, n_tokens
+        g = torch.Generator().manual_seed(seed)
+        self.proj = torch.randn(n_skills + 2, d_cond, generator=g)   # “冻结编码器”
+        self.tok_bias = torch.randn(n_tokens, d_cond, generator=g) * 0.1
+        self.skill_freq = torch.linspace(0.5, 2.0, n_skills)          # 每技能步频
+        self.skill_amp = torch.linspace(0.2, 0.6, n_skills)
+        self.skill_speed = torch.linspace(0.2, 1.0, n_skills)         # 前进速度
+        self.joint_phase = torch.randn(n_skills, N_JOINT, generator=g) * math.pi
+        self.register_stats()
+
+    def register_stats(self):
+        # 论文：关节角+平移逐维标准化；四元数不动。用大批样本估计均值/方差。
+        x = torch.stack([self._raw_plan(s, torch.rand(1).item() * 2 * math.pi)
+                         for s in range(self.K) for _ in range(64)])
+        self.mean = x.mean(0)                     # (H, D)
+        self.std = x.std(0).clamp_min(1e-4)
+        self.mean[..., 32:] = 0.0                 # 四元数不标准化
+        self.std[..., 32:] = 1.0
+
+    def _raw_plan(self, skill, phase):
+        t = torch.linspace(0, 5.0, H)             # 5 秒
+        w = 2 * math.pi * self.skill_freq[skill]
+        joints = self.skill_amp[skill] * torch.sin(
+            w * t[:, None] + phase + self.joint_phase[skill][None, :])   # (H,29)
+        dx = self.skill_speed[skill] * t                                # 前进
+        dy = 0.1 * torch.sin(0.5 * w * t + phase)
+        dz = 0.02 * torch.sin(w * t + phase)
+        yaw = 0.15 * torch.sin(0.2 * w * t + phase)
+        quat = torch.stack([torch.cos(yaw / 2), torch.zeros(H),
+                            torch.zeros(H), torch.sin(yaw / 2)], dim=-1)  # (H,4)
+        return torch.cat([joints, torch.stack([dx, dy, dz], -1), quat], -1)
+
+    def sample(self, batch, device=&quot;cpu&quot;):
+        skill = torch.randint(0, self.K, (batch,))
+        phase = torch.rand(batch) * 2 * math.pi
+        x1 = torch.stack([self._raw_plan(int(s), float(p))
+                          for s, p in zip(skill, phase)])
+        x1 = (x1 - self.mean) / self.std                                # 归一化
+        feat = torch.cat([F.one_hot(skill, self.K).float(),
+                          torch.stack([torch.sin(phase), torch.cos(phase)], -1)], -1)
+        c = (feat @ self.proj).unsqueeze(1) + self.tok_bias             # (B,L,d_cond)
+        return x1.to(device), c.to(device), skill.to(device)
+
+
+# =====================================================================
+# DiT 解码器（论文 appendix -B1；demo 尺寸可调）
+# =====================================================================
+class AdaLN(nn.Module):
+    def __init__(self, dim):
+        super().__init__()
+        self.norm = nn.LayerNorm(dim, elementwise_affine=False)
+        self.scale, self.shift = nn.Linear(1, dim), nn.Linear(1, dim)
+
+    def forward(self, x, s):
+        return self.norm(x) * (1 + self.scale(s)) + self.shift(s)
+
+
+class DiTBlock(nn.Module):
+    def __init__(self, dim, heads):
+        super().__init__()
+        self.n1, self.n2, self.n3 = (nn.LayerNorm(dim) for _ in range(3))
+        self.self_attn = nn.MultiheadAttention(dim, heads, batch_first=True)
+        self.cross_attn = nn.MultiheadAttention(dim, heads, batch_first=True)
+        self.ff = nn.Sequential(nn.Linear(dim, dim * 4), nn.GELU(),
+                                nn.Linear(dim * 4, dim))
+        self.adaln = AdaLN(dim)
+
+    def forward(self, x, c, s):
+        h = self.n1(x)
+        x = x + self.self_attn(h, h, h, need_weights=False)[0]
+        x = x + self.cross_attn(self.n2(x), c, c, need_weights=False)[0]
+        return x + self.ff(self.adaln(self.n3(x), s))
+
+
+class DiTDecoder(nn.Module):
+    def __init__(self, dim=128, blocks=2, heads=4, d_cond=128):
+        super().__init__()
+        self.cond_proj = nn.Linear(d_cond, dim)          # 条件投影到解码器宽度
+        self.in_proj = nn.Linear(D, dim)
+        self.frame_pe = nn.Parameter(torch.randn(1, H, dim) * 0.02)
+        self.blocks = nn.ModuleList([DiTBlock(dim, heads) for _ in range(blocks)])
+        self.out = nn.Linear(dim, D)
+        nn.init.zeros_(self.out.weight); nn.init.zeros_(self.out.bias)  # 零初始化
+
+    def forward(self, x, c, s):
+        h = self.in_proj(x) + self.frame_pe
+        cc = self.cond_proj(c)
+        for blk in self.blocks:
+            h = blk(h, cc, s)
+        return self.out(h)
+
+
+# =====================================================================
+# Eq.1 / Eq.2：流匹配损失（训练时前缀条件）
+# =====================================================================
+def flow_matching_loss(model, x1, c):
+    B = x1.shape[0]
+    s = Beta(1.5, 1.0).sample((B,)).to(x1.device)
+    x0 = torch.randn_like(x1)
+    xs = s[:, None, None] * x1 + (1 - s[:, None, None]) * x0     # Eq.1
+    xs[:, :P] = x1[:, :P]                                        # 前缀保持干净
+    st = s[:, None, None].expand(B, H, 1).clone()
+    st[:, :P] = 1.0
+    v = model(xs, c, st)
+    return ((v[:, P:] - (x1 - x0)[:, P:]) ** 2).sum() / (D * (H - P) * B)  # Eq.2
+
+
+@torch.no_grad()
+def sample_plan(model, c, prefix=None, n_steps=15):
+    &quot;&quot;&quot;15 步 Euler；每步后前 P 帧覆盖回前缀（论文推理流程）。&quot;&quot;&quot;
+    B = c.shape[0]
+    x = torch.randn(B, H, D, device=c.device)
+    if prefix is not None:
+        x[:, :P] = prefix
+    dt = 1.0 / n_steps
+    for i in range(n_steps):
+        st = torch.full((B, H, 1), i * dt, device=c.device)
+        if prefix is not None:
+            st[:, :P] = 1.0
+        x = x + dt * model(x, c, st)
+        if prefix is not None:
+            x[:, :P] = prefix                                    # 每步覆盖前缀
+    return x
+
+
+# =====================================================================
+# 跟踪器侧公式演示（Eq.3 / Eq.4 / Eq.5 / Table VII 关键项）
+# =====================================================================
+def pd_gains(I, tau_max, omega_n=2 * math.pi * 10, zeta=2.0):
+    &quot;&quot;&quot;Eq.5：k_p=I ω_n², k_d=2ζIω_n, α=0.25τ_max/k_p；q_tar=q0+α⊙a。&quot;&quot;&quot;
+    kp = I * omega_n ** 2
+    kd = 2 * zeta * I * omega_n
+    return kp, kd, 0.25 * tau_max / kp
+
+
+def distill_loss(mu_student, mu_teacher):
+    return ((mu_student - mu_teacher) ** 2).mean()               # Eq.3
+
+
+def normalize_advantage(adv, skill_ids, eps=1e-8):
+    out = adv.clone()
+    for k in skill_ids.unique():                                 # Eq.4：按技能族标准化
+        m = adv[skill_ids == k]
+        out[skill_ids == k] = (m - m.mean()) / (m.std() + eps)
+    return out
+
+
+def knee_braking_penalty(tau, qdot, knees_idx):
+    &quot;&quot;&quot;Table VII：max(0, -τq̇ - 150)²/500²，权重 -10。&quot;&quot;&quot;
+    p = torch.clamp(-tau[:, knees_idx] * qdot[:, knees_idx] - 150.0, min=0.0)
+    return -10.0 * (p ** 2 / 500.0 ** 2).sum(-1)
+
+
+def hand_gate(p_wrist, p_obj):
+    d = torch.norm(p_wrist - p_obj, dim=-1).min(dim=1)[0]
+    return torch.exp(-(d / 0.3) ** 2)
+
+
+# =====================================================================
+# 主流程
+# =====================================================================
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(&quot;--steps&quot;, type=int, default=300)
+    ap.add_argument(&quot;--batch&quot;, type=int, default=32)
+    ap.add_argument(&quot;--width&quot;, type=int, default=128)
+    ap.add_argument(&quot;--blocks&quot;, type=int, default=2)
+    ap.add_argument(&quot;--device&quot;, default=&quot;cpu&quot;)
+    ap.add_argument(&quot;--paper&quot;, action=&quot;store_true&quot;, help=&quot;论文尺寸 512/8（慢）&quot;)
+    args = ap.parse_args()
+    if args.paper:
+        args.width, args.blocks = DEC_W, 8
+
+    torch.manual_seed(42)
+    dev = args.device
+    corpus = SyntheticCorpus(d_cond=args.width)
+    model = DiTDecoder(dim=args.width, blocks=args.blocks,
+                       d_cond=args.width).to(dev)
+    n_param = sum(p.numel() for p in model.parameters())
+    print(f&quot;[demo] 解码器 {args.blocks} blocks x {args.width} width, &quot;
+          f&quot;{n_param/1e6:.2f}M 参数（论文 49.3M，--paper 可切换）&quot;)
+
+    # ---- 训练前基线：采样重建误差 ----
+    x1, c, skill = corpus.sample(16, dev)
+    with torch.no_grad():
+        base_mse = ((sample_plan(model, c) - x1) ** 2).mean().item()
+    print(f&quot;[eval] 训练前 采样重建 MSE = {base_mse:.4f}&quot;)
+
+    # ---- 训练循环（AdamW 1e-3，对齐论文优化器族）----
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01,
+                            betas=(0.9, 0.999))
+    model.train()
+    for step in range(1, args.steps + 1):
+        x1, c, _ = corpus.sample(args.batch, dev)
+        loss = flow_matching_loss(model, x1, c)
+        opt.zero_grad(); loss.backward()
+        nn.utils.clip_grad_norm_(model.parameters(), 1.0)          # 论文梯度裁剪 1.0
+        opt.step()
+        if step % 50 == 0 or step == 1:
+            print(f&quot;[train] step {step:4d}  flow-matching loss = {loss.item():.4f}&quot;)
+
+    # ---- 训练后评估 ----
+    model.eval()
+    x1, c, skill = corpus.sample(16, dev)
+    plan = sample_plan(model, c)
+    mse = ((plan - x1) ** 2).mean().item()
+    print(f&quot;[eval] 训练后 采样重建 MSE = {mse:.4f}  （训练前 {base_mse:.4f}）&quot;)
+    assert mse &lt; base_mse, &quot;训练后重建误差应下降&quot;
+
+    # ---- 异步生成：前缀无缝衔接验证 ----
+    cur = sample_plan(model, c[:1])                    # 当前执行中的计划
+    d = 40                                             # 新计划在 T+d 就绪
+    prefix = cur[:, d:d + P]                           # 复制接下来 P 帧作前缀
+    nxt = sample_plan(model, c[:1], prefix=prefix)
+    seam_err = (nxt[:, :P] - prefix).abs().max().item()
+    print(f&quot;[async] 新计划前 {P} 帧与旧计划延续段最大偏差 = {seam_err:.2e}&quot;
+          f&quot;  （应为 0：训练时前缀条件 + 每步覆盖）&quot;)
+    assert seam_err == 0.0
+
+    # ---- 跟踪器侧公式数值演示 ----
+    kp, kd, alpha = pd_gains(I=0.01, tau_max=20.0)
+    print(f&quot;[eq5 ] I=0.01, τmax=20 → k_p={kp:.2f}, k_d={kd:.4f}, α={alpha:.4f}&quot;)
+    mu_s, mu_t = torch.randn(8, N_JOINT), torch.randn(8, N_JOINT)
+    print(f&quot;[eq3 ] 蒸馏损失示例 = {distill_loss(mu_s, mu_t).item():.4f}&quot;)
+    adv, sid = torch.randn(12), torch.tensor([0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2])
+    na = normalize_advantage(adv, sid)
+    print(f&quot;[eq4 ] 各技能族归一化后均值 ≈ &quot;
+          f&quot;{[round(na[sid == k].mean().item(), 6) for k in range(3)]}&quot;)
+    tau, qdot = torch.full((2, N_JOINT), 30.0), torch.full((2, N_JOINT), -8.0)
+    pen = knee_braking_penalty(tau, qdot, knees_idx=[3, 4])
+    print(f&quot;[tab7] 膝盖制动惩罚（τq̇=-240W, 超150W死区）= {pen.tolist()}&quot;)
+    g = hand_gate(torch.randn(2, 2, 3), torch.zeros(2, 1, 3))
+    print(f&quot;[tab7] 手部接近门控 g_hand 示例 = {[round(v, 4) for v in g.tolist()]}&quot;)
+
+    print(&quot;\n[demo] 全部验证通过：损失下降 / 条件重建 / 前缀零偏差衔接。&quot;)
+    print(&quot;[demo] 注意：这是教学示意，VLM 嵌入与运动语料均为合成，非论文真实数据。&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+</section>
+    </main>
+  </div>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#globaltoc a'));
+  var secs=[].slice.call(document.querySelectorAll('main section[id]'));
+  function spy(){
+    if(!secs.length) return;
+    var y=window.scrollY+120, cur=secs[0];
+    secs.forEach(function(s){ if(s.offsetTop<=y) cur=s; });
+    links.forEach(function(a){
+      a.classList.toggle('on', a.getAttribute('href')==='#'+cur.id);
+    });
+  }
+  window.addEventListener('scroll',spy,{passive:true});
+  spy();
+})();
+</script>
+</body>
+</html>
